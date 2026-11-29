@@ -135,3 +135,7 @@ Edited the mobile raster with built-in ImageGen to remove the baked burgundy was
 
 Mobile lower burgundy fade — 2026-11-29
 Restored the original deep burgundy color as a CSS gradient only below the 'One touch. Infinite possibilities.' line. Top iscalc(85% -19px -.5625rem), matching the current15% hero-copy bottom,38px centered action row and1.125rem tagline line-height. Upper portrait/body remains clear. Fade opacity follows the same.08–.58 scroll interval as the portrait and reverses with it, leaving the universe clear. Desktop visual treatment unchanged.
+
+
+Mobile burgundy fade raised — 2026-11-29
+Raised the mobile fade start by8% of stage height above its previous tagline-aligned position (about68px at844px stage height and51px at640px). Same burgundy gradient, opacity transition and portrait retained.

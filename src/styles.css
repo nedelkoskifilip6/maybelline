@@ -36,10 +36,10 @@
 
 /* Fade with the portrait during the scroll transition. */
 .cinema-stage{--hero-fade-opacity:1;}
-/* Mobile: keep the burgundy fade below the one-line hero support copy. */
+/* Mobile: begin the burgundy fade above the one-line hero support copy. */
 @media(max-width:760px){
   .hero-plate .hero-image{height:118%;bottom:auto;object-position:50% 0%;}
-  .cinema-stage:before{top:calc(85% - 19px - .5625rem);background:linear-gradient(180deg,rgba(43,0,11,0) 0%,rgba(43,0,11,.64) 40%,rgba(43,0,11,.94) 78%,#2b000b 100%);opacity:var(--hero-fade-opacity);}
+  .cinema-stage:before{top:calc(77% - 19px - .5625rem);background:linear-gradient(180deg,rgba(43,0,11,0) 0%,rgba(43,0,11,.64) 40%,rgba(43,0,11,.94) 78%,#2b000b 100%);opacity:var(--hero-fade-opacity);}
   .cinema-stage:after{background:linear-gradient(0deg,#08060b59 0%,transparent 14%);}
   .hero-copy>.eyebrow{max-width:none;white-space:nowrap;font-size:clamp(.625rem,2.8vw,.75rem);letter-spacing:.06em;}
 }
