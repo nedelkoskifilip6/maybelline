@@ -127,3 +127,7 @@ Desktop origin moved from(.735,.435) to(.712,.410), approximately39px left/23px 
 
 Original heading typography restored — 2026-11-29
 Restored original Barlow Condensed headline family and original heading weights, tracking, leading and responsive sizes from the pre-Elegant typography. Main h1/h2 use600, secondary display labels500. Updated preload and font credits; existing bundled SIL OFL font files reused. Later gallery spacing, equal-width compact caption lines, one-line support copy/eyebrow, mobile fade/crop and particle registration retained.
+
+
+Mobile portrait body visibility — 2026-11-29
+Edited the mobile raster with built-in ImageGen to remove the baked burgundy wash over hand, neck, shoulders and upper chest; original raster preserved. Updated mobile picture source/preload to a new versioned filename. Kept1024x1536 framing and brush registration(.495,.30). Removed the mobile colored pseudo-element overlay; only a neutral dark gradient over bottom14% and a small text shadow remain. Desktop imagery and typography unchanged.

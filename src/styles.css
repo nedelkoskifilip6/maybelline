@@ -34,10 +34,14 @@
   .hero-action{gap:clamp(16px,5vw,28px);}
 }
 
-/* Mobile: crop excess burgundy below the portrait and keep the eyebrow on one line. */
+/* Mobile: preserve the portrait, with a small neutral footer shade and one-line eyebrow. */
 @media(max-width:760px){
   .hero-plate .hero-image{height:118%;bottom:auto;object-position:50% 0%;}
-  .cinema-stage:before{background:linear-gradient(0deg,#17000666 0%,transparent 28%);}
-  .cinema-stage:after{background:linear-gradient(0deg,#0c040d33 0%,transparent 18%);}
+  .cinema-stage:before{background:none;}
+  .cinema-stage:after{background:linear-gradient(0deg,#08060b59 0%,transparent 14%);}
   .hero-copy>.eyebrow{max-width:none;white-space:nowrap;font-size:clamp(.625rem,2.8vw,.75rem);letter-spacing:.06em;}
+}
+
+@media(max-width:760px){
+  .hero-copy,.hero-bottom{text-shadow:0 1px 8px rgba(0,0,0,.45);}
 }

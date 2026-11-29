@@ -14,7 +14,8 @@
       "blush-pigment.jpg",
       "mascara-pigment.jpg",
       "shade-pigment.png",
-      "hero-beauty-wide.jpg"
+      "hero-beauty-wide.jpg",
+      "hero-beauty-mobile-clear.jpg"
     ],
     "promptsFile": "IMAGE-PROMPTS.txt"
   },
@@ -212,6 +213,13 @@
     "file": "hero-beauty-wide.jpg",
     "tool": "Built-in ImageGen edit",
     "description": "Wider same-model head-and-shoulders composition with full jaw, neck, shoulders and modest upper chest. Original desktop and mobile plates retained.",
+    "promptFile": "IMAGE-PROMPTS.txt"
+  },
+  "mobileFadeUpdate": {
+    "date": "2026-11-29",
+    "file": "hero-beauty-mobile-clear.jpg",
+    "tool": "Built-in ImageGen lighting edit",
+    "description": "Reduced baked burgundy wash over hand, neck, shoulders and upper chest. Original framing and brush registration retained.",
     "promptFile": "IMAGE-PROMPTS.txt"
   }
 }
