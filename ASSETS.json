@@ -15,7 +15,9 @@
       "mascara-pigment.jpg",
       "shade-pigment.png",
       "hero-beauty-wide.jpg",
-      "hero-beauty-mobile-clear.jpg"
+      "hero-beauty-mobile-clear.jpg",
+      "hero-beauty-mobile-natural-brush.jpg",
+      "hero-beauty-wide-natural-brush.jpg"
     ],
     "promptsFile": "IMAGE-PROMPTS.txt"
   },
@@ -220,6 +222,26 @@
     "file": "hero-beauty-mobile-clear.jpg",
     "tool": "Built-in ImageGen lighting edit",
     "description": "Reduced baked burgundy wash over hand, neck, shoulders and upper chest. Original framing and brush registration retained.",
+    "promptFile": "IMAGE-PROMPTS.txt"
+  },
+  "brushMaterialUpdate": {
+    "date": "2026-11-29",
+    "tool": "Built-in image_gen.imagegen precise-object edit",
+    "files": [
+      "hero-beauty-mobile-natural-brush.jpg",
+      "hero-beauty-wide-natural-brush.jpg"
+    ],
+    "description": "Satin warm-gold ferrule with soft physically coherent reflections; original targets retained. Framing and bristle source visually retained; site registration unchanged.",
+    "dimensions": {
+      "mobile": [
+        1024,
+        1536
+      ],
+      "desktop": [
+        1672,
+        941
+      ]
+    },
     "promptFile": "IMAGE-PROMPTS.txt"
   }
 }
