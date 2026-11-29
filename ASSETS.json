@@ -189,19 +189,23 @@
   ],
   "fonts": {
     "families": [
+      "Barlow Condensed",
       "DM Sans"
     ],
     "license": "SIL Open Font License",
     "source": "https://github.com/google/fonts",
     "localLicenseFiles": [
+      "public/fonts/barlowcondensed-OFL.txt",
       "public/fonts/dmsans-OFL.txt"
     ]
   },
   "typography": {
-    "referenceStyle": "Elegant Grotesk — treatment 02 in the user-supplied image",
-    "implementedFamily": "DM Sans",
-    "weight": 400,
-    "note": "The reference labels a visual treatment; no separate font file was supplied. Original typefaces and their license files are retained in the source history."
+    "referenceStyle": "Original site typography restored at user request",
+    "implementedFamily": "Barlow Condensed",
+    "weight": 600,
+    "secondaryDisplayWeight": 500,
+    "bodyFamily": "DM Sans",
+    "note": "Original headline font and heading metrics restored from the initial implementation. Later mobile framing and campaign copy layout retained."
   },
   "heroFramingUpdate": {
     "date": "2026-11-29",

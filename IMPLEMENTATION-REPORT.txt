@@ -123,3 +123,7 @@ Verified browser at320x640 and390x844: no horizontal overflow, eyebrow one line;
 
 Desktop brush emission alignment — 2026-11-29
 Desktop origin moved from(.735,.435) to(.712,.410), approximately39px left/23px up in the1672x941 source plate, immediately below the lower-right bristle edge to match mobile's brush-relative placement. Mobile origin(.495,.30), crop registration and particle behavior preserved.
+
+
+Original heading typography restored — 2026-11-29
+Restored original Barlow Condensed headline family and original heading weights, tracking, leading and responsive sizes from the pre-Elegant typography. Main h1/h2 use600, secondary display labels500. Updated preload and font credits; existing bundled SIL OFL font files reused. Later gallery spacing, equal-width compact caption lines, one-line support copy/eyebrow, mobile fade/crop and particle registration retained.
