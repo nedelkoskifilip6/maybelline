@@ -24,13 +24,14 @@
   .gallery-statement p{margin:0 -4% 20px;}
 }
 
-/* Keep the two campaign lines compact and aligned to the same visual width. */
+/* Align the campaign lines through type size, with natural word spacing. */
 .hero-action p{white-space:nowrap;}
 .hero-action .round-link{flex-shrink:0;}
-.transition-caption{display:grid;width:max-content;max-width:84%;font-size:clamp(1.25rem,2.8vw,3rem);line-height:1.25;}
-.caption-line{display:block;white-space:nowrap;text-align:justify;text-align-last:justify;}
+.transition-caption{display:grid;gap:.12em;width:max-content;max-width:84%;font-size:clamp(2rem,4.2vw,4.5rem);font-weight:500;line-height:1.05;letter-spacing:normal;}
+.caption-line{display:block;width:max-content;white-space:nowrap;text-align:left;word-spacing:normal;}
+.caption-line + .caption-line{font-size:calc(1em * var(--caption-secondary-scale,.73));}
 @media(max-width:760px){
-  .transition-caption{max-width:88%;font-size:clamp(1rem,4.2vw,2rem);line-height:1.35;}
+  .transition-caption{max-width:88%;font-size:clamp(1.5rem,6.6vw,2.75rem);}
   .hero-action{gap:clamp(16px,5vw,28px);}
 }
 

@@ -80,6 +80,20 @@ select('.cinema-stage').addEventListener('pointermove', (event) => {
 });
 select('.cinema-stage').addEventListener('pointerleave', () => universe.setPointer(0,0));
 
+// Match the two line widths through font size, keeping the word spacing natural.
+const transitionCaption=select('.transition-caption');
+const [captionLead,captionSupport]=selectAll<HTMLElement>('.caption-line');
+const fitTransitionCaption=()=>{
+  transitionCaption.style.setProperty('--caption-secondary-scale','1');
+  const leadWidth=captionLead.getBoundingClientRect().width;
+  const supportWidth=captionSupport.getBoundingClientRect().width;
+  if(leadWidth>0&&supportWidth>0){
+    transitionCaption.style.setProperty('--caption-secondary-scale',String(leadWidth/supportWidth));
+  }
+};
+fitTransitionCaption();
+void document.fonts.ready.then(fitTransitionCaption);
+
 const timeline = gsap.timeline({scrollTrigger:{trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:reduced ? true : .65}});
 // The visual plate is a disclosed concept still. This morph is procedural;
 // authentic footage tracking must be registered only after a film is supplied.
