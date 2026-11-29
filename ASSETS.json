@@ -287,5 +287,19 @@
       ]
     },
     "promptFile": "IMAGE-PROMPTS.txt"
+  },
+  "providedBranding": {
+    "source": "User attachment Photo1.jpg,2026-11-29",
+    "sourceSHA256": "dc3c4d19002e38b04eec21130b8845f188ee8a72e2c53831260a90eff3201cef",
+    "files": [
+      "maybelline-logo.svg",
+      "maybelline-favicon.svg"
+    ],
+    "method": "Self-contained SVG luminance mask of unchanged original JPEG. Black becomes transparent; original glyph pixels and alignment preserved. Favicon uses first M from same mark. No AI-redrawn mark used.",
+    "dimensions": [
+      783,
+      129
+    ],
+    "preparationNotes": "LOGO-PREPARATION.txt"
   }
 }
