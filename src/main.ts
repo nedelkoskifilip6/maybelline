@@ -50,7 +50,8 @@ window.setTimeout(()=>{
 const mm = gsap.matchMedia();
 let category: Category = 'blush';
 let emitterX=.735,emitterY=.435;
-const positionEmitter=(scale=1)=>universe.setOrigin(.5+(emitterX-.5)*scale,.5+(emitterY-.5)*scale);
+let emitterCenterX=.5,emitterCenterY=.5;
+const positionEmitter=(scale=1)=>universe.setOrigin(emitterCenterX+(emitterX-emitterCenterX)*scale,emitterCenterY+(emitterY-emitterCenterY)*scale);
 const alignEmitter = () => {
   // Register the dust to the selected image's actual dimensions and CSS crop.
   const rect = select('.cinema-stage').getBoundingClientRect();
@@ -59,11 +60,14 @@ const alignEmitter = () => {
   const imageWidth=image.naturalWidth || (mobile?1024:1672);
   const imageHeight=image.naturalHeight || (mobile?1536:941);
   const [positionX,positionY]=getComputedStyle(image).objectPosition.split(' ').map(value=>parseFloat(value)/100);
-  const scale = Math.max(rect.width/imageWidth,rect.height/imageHeight);
-  const excess = imageWidth*scale-rect.width;
-  const extraHeight=imageHeight*scale-rect.height;
-  emitterX=(imageWidth*scale*(mobile?.495:.735)-excess*positionX)/rect.width;
-  emitterY=(imageHeight*scale*(mobile?.30:.435)-extraHeight*positionY)/rect.height;
+  const boxWidth=image.offsetWidth,boxHeight=image.offsetHeight;
+  const scale = Math.max(boxWidth/imageWidth,boxHeight/imageHeight);
+  const excess = imageWidth*scale-boxWidth;
+  const extraHeight=imageHeight*scale-boxHeight;
+  emitterCenterX=(image.offsetLeft+boxWidth/2)/rect.width;
+  emitterCenterY=(image.offsetTop+boxHeight/2)/rect.height;
+  emitterX=(image.offsetLeft+imageWidth*scale*(mobile?.495:.735)-excess*positionX)/rect.width;
+  emitterY=(image.offsetTop+imageHeight*scale*(mobile?.30:.435)-extraHeight*positionY)/rect.height;
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
   universe.resize();
 };

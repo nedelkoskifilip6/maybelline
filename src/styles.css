@@ -55,3 +55,11 @@ h1,h2{font-weight:400;letter-spacing:-.04em;line-height:.98;}
   .transition-caption{max-width:88%;font-size:clamp(1rem,4.2vw,2rem);line-height:1.35;}
   .hero-action{gap:clamp(16px,5vw,28px);}
 }
+
+/* Mobile: crop excess burgundy below the portrait and keep the eyebrow on one line. */
+@media(max-width:760px){
+  .hero-plate .hero-image{height:118%;bottom:auto;object-position:50% 0%;}
+  .cinema-stage:before{background:linear-gradient(0deg,#17000666 0%,transparent 28%);}
+  .cinema-stage:after{background:linear-gradient(0deg,#0c040d33 0%,transparent 18%);}
+  .hero-copy>.eyebrow{max-width:none;white-space:nowrap;font-size:clamp(.625rem,2.8vw,.75rem);letter-spacing:.06em;}
+}
