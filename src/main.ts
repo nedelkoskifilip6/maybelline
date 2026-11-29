@@ -49,22 +49,26 @@ window.setTimeout(()=>{
 },100);
 const mm = gsap.matchMedia();
 let category: Category = 'blush';
-let emitterX=.648,emitterY=.570;
+let emitterX=.735,emitterY=.435;
 const positionEmitter=(scale=1)=>universe.setOrigin(.5+(emitterX-.5)*scale,.5+(emitterY-.5)*scale);
 const alignEmitter = () => {
-  // Match object-fit:cover and object-position:64/65% to the original 1672x941 plate.
+  // Register the dust to the selected image's actual dimensions and CSS crop.
   const rect = select('.cinema-stage').getBoundingClientRect();
-  const mobile=rect.width<=760;
-  const imageWidth=mobile?1024:1672,imageHeight=mobile?1536:941;
+  const image = select<HTMLImageElement>('.hero-image');
+  const mobile=window.matchMedia('(max-width:760px)').matches;
+  const imageWidth=image.naturalWidth || (mobile?1024:1672);
+  const imageHeight=image.naturalHeight || (mobile?1536:941);
+  const [positionX,positionY]=getComputedStyle(image).objectPosition.split(' ').map(value=>parseFloat(value)/100);
   const scale = Math.max(rect.width/imageWidth,rect.height/imageHeight);
   const excess = imageWidth*scale-rect.width;
   const extraHeight=imageHeight*scale-rect.height;
-  emitterX=(imageWidth*scale*(mobile?.495:.648)-excess*(mobile?.5:.65))/rect.width;
-  emitterY=(imageHeight*scale*(mobile?.30:.570)-extraHeight*.5)/rect.height;
+  emitterX=(imageWidth*scale*(mobile?.495:.735)-excess*positionX)/rect.width;
+  emitterY=(imageHeight*scale*(mobile?.30:.435)-extraHeight*positionY)/rect.height;
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
   universe.resize();
 };
 alignEmitter();
+select<HTMLImageElement>('.hero-image').addEventListener('load',alignEmitter);
 window.addEventListener('resize', alignEmitter, {passive:true});
 select('.cinema-stage').addEventListener('pointermove', (event) => {
   const e = event as PointerEvent;

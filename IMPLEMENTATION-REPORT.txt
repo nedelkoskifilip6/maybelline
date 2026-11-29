@@ -109,3 +109,8 @@ TypeScript and production build passed. Browser checks at 320, 390, 768, 1280 an
 1440px confirmed no page overflow or overflowing major headings. The new Hero
 and gallery were visually inspected, the symbol's absence was confirmed, and
 no console errors were reported.
+
+
+Hero framing and copy update — 2026-11-29
+New wider desktop editorial still reveals more neck and shoulders. Original plates retained. Dust emitter registered below and slightly right of brush at raw normalized (.735,.435), mobile unchanged (.495,.30). Emitter crop registration now reads actual image dimensions and CSS object-position and updates on image load.
+Hero support copy is one unbroken line. Transition copy uses two smaller no-wrap sentence lines with justified equal visual widths; no glyph distortion. Responsive browser QA at320px,390px and desktop plus production build.

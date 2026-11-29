@@ -13,7 +13,8 @@
       "finale-portrait.jpg",
       "blush-pigment.jpg",
       "mascara-pigment.jpg",
-      "shade-pigment.png"
+      "shade-pigment.png",
+      "hero-beauty-wide.jpg"
     ],
     "promptsFile": "IMAGE-PROMPTS.txt"
   },
@@ -201,5 +202,12 @@
     "implementedFamily": "DM Sans",
     "weight": 400,
     "note": "The reference labels a visual treatment; no separate font file was supplied. Original typefaces and their license files are retained in the source history."
+  },
+  "heroFramingUpdate": {
+    "date": "2026-11-29",
+    "file": "hero-beauty-wide.jpg",
+    "tool": "Built-in ImageGen edit",
+    "description": "Wider same-model head-and-shoulders composition with full jaw, neck, shoulders and modest upper chest. Original desktop and mobile plates retained.",
+    "promptFile": "IMAGE-PROMPTS.txt"
   }
 }
