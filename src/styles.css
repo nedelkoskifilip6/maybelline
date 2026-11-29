@@ -65,3 +65,10 @@
   .universe-copy h2{font-size:clamp(4rem,min(9.5vw,14svh),10rem);}
   .universe-controls{bottom:4%;}
 }
+
+/* Center the desktop links independently of the wordmark. */
+@media(min-width:761px){
+  .site-header .desktop-nav{position:absolute;top:50%;left:50%;margin-left:0;transform:translate(-50%,-50%);}
+  .site-header .menu-trigger{display:none;}
+  .universe-copy h2{font-size:clamp(5rem,11vw,12rem);}
+}

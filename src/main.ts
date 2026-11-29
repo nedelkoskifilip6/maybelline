@@ -107,6 +107,25 @@ const fitHeroTaglines=()=>{
 fitHeroTaglines();
 void document.fonts.ready.then(fitHeroTaglines);
 
+// Enlarge the desktop title while keeping its action clear of the constellation panel.
+const universeTitle=select('.universe-copy h2');
+const universeAction=select('.universe-copy .pill');
+const universeControls=select('.universe-controls');
+const fitUniverseHeading=()=>{
+  universeTitle.style.removeProperty('font-size');
+  if(window.matchMedia('(max-width:760px)').matches)return;
+  const gap=universeControls.getBoundingClientRect().top-universeAction.getBoundingClientRect().bottom;
+  const titleHeight=universeTitle.getBoundingClientRect().height;
+  if(gap<24&&titleHeight>0){
+    const fontSize=parseFloat(getComputedStyle(universeTitle).fontSize);
+    const fittedSize=fontSize*(titleHeight-(24-gap+2))/titleHeight;
+    universeTitle.style.fontSize=`${Math.max(48,fittedSize)}px`;
+  }
+};
+fitUniverseHeading();
+void document.fonts.ready.then(fitUniverseHeading);
+window.addEventListener('resize',fitUniverseHeading,{passive:true});
+
 const timeline = gsap.timeline({scrollTrigger:{trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:reduced ? true : .65}});
 // The visual plate is a disclosed concept still. This morph is procedural;
 // authentic footage tracking must be registered only after a film is supplied.
@@ -177,6 +196,7 @@ selectAll<HTMLButtonElement>('[data-category]').forEach(button=>button.addEventL
   select('#constellation-text').textContent=info.text;
   const link=select<HTMLAnchorElement>('#constellation-link');
   link.textContent=info.label;link.href=info.anchor;
+  fitUniverseHeading();
 }));
 select('#constellation-link').addEventListener('click',()=>{
   const filter=category==='complexion'?'face':category;
@@ -274,4 +294,4 @@ const finaleTrigger=ScrollTrigger.create({trigger:'.finale',start:'top bottom',e
 drawFinale();
 window.addEventListener('resize',drawFinale,{passive:true});
 window.addEventListener('load',()=>{ScrollTrigger.refresh();alignEmitter();if(location.hash)scrollToSection(location.hash);},{once:true});
-window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);});
+window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);window.removeEventListener('resize',fitUniverseHeading);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);});
