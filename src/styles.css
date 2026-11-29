@@ -98,3 +98,8 @@ footer .wordmark{width:170px;}
   .small-wordmark{width:110px;}
   footer .wordmark{width:150px;}
 }
+
+/* Align the mobile official-site underline with its label. */
+@media(max-width:760px){
+  .hero-bottom>.media-note{justify-self:end;width:max-content;}
+}
