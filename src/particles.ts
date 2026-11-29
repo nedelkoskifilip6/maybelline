@@ -169,7 +169,7 @@ export class BeautyUniverse {
       this.renderer.outputColorSpace = THREE.SRGBColorSpace;
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.3 : 1.7));
       this.camera.position.z = 8;
-      this.createParticles(window.innerWidth <= 768 ? 900 : 2800);
+      this.createParticles(2800);
       this.resize();
       this.canvas.addEventListener('webglcontextlost', this.onContextLost);
       this.canvas.addEventListener('webglcontextrestored', this.onContextRestored);

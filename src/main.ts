@@ -99,7 +99,7 @@ const mobileHeroQuery=window.matchMedia('(max-width:760px)');
 const mixHeroEdgeColor=gsap.utils.interpolate('#1f020b','#0a1423');
 const updateHeroEdgeColor=()=>{
   const mobile=mobileHeroQuery.matches;
-  const blend=gsap.utils.clamp(0,1,(timeline.progress()-(mobile?.22:.12))/(mobile?.36:.45));
+  const blend=gsap.utils.clamp(0,1,(timeline.progress()-(mobile?.27:.12))/(mobile?.36:.45));
   select('.cinema').style.setProperty('--hero-edge-color',mixHeroEdgeColor(mobile?blend*blend:blend));
 };
 timeline.eventCallback('onUpdate',()=>{
