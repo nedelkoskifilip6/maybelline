@@ -4,6 +4,7 @@ type BeautyCategory = 'face' | 'lips' | 'eyes' | 'blush' | 'complexion';
 type BeautyUniverseOptions = { reducedMotion?: boolean };
 
 const CATEGORIES: BeautyCategory[] = ['face', 'lips', 'eyes', 'blush', 'complexion'];
+const DESKTOP_DUST_REFERENCE_WIDTH = 1280;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const smoothstep = (min: number, max: number, value: number) => {
   const t = clamp((value - min) / (max - min), 0, 1);
@@ -22,6 +23,7 @@ const vertexShader = /* glsl */ `
   uniform float uTime;
   uniform float uFlowTime;
   uniform float uAspect;
+  uniform float uDustAspect;
   uniform float uPixelRatio;
   uniform float uCameraZ;
   uniform float uSelected;
@@ -54,9 +56,9 @@ const vertexShader = /* glsl */ `
     // Fade each grain before it wraps, so no visible grain jumps back upward.
     float age = fract(aSeed + uFlowTime / (3.8 + aSize * 2.4));
     float fall = age * .45 + age * age * 2.25;
-    vec3 dust = vec3(emitter + aPowder.xy * vec2(uAspect, 1.), aPowder.z);
+    vec3 dust = vec3(emitter + aPowder.xy * vec2(uDustAspect, 1.), aPowder.z);
     dust.y += aPowder.x * .35 - fall;
-    dust.x += (aPowder.x * age * .85 + sin(uFlowTime * .48 + aSeed * 26.) * age * .025 * uMotion) * uAspect;
+    dust.x += (aPowder.x * age * .85 + sin(uFlowTime * .48 + aSeed * 26.) * age * .025 * uMotion) * uDustAspect;
     dust.z += age * (aSeed - .5) * .25;
     float lifetime = smoothstep(.0, .06, age) * (1. - smoothstep(.66, 1., age));
     float stream = step(fract(aSeed * 39.73), .24);
@@ -240,6 +242,7 @@ export class BeautyUniverse {
         uTime: { value: 0 },
         uFlowTime: { value: 0 },
         uAspect: { value: 1 },
+        uDustAspect: { value: 1 },
         uPixelRatio: { value: this.renderer?.getPixelRatio() ?? 1 },
         uCameraZ: { value: 8 },
         uSelected: { value: -1 },
@@ -297,7 +300,13 @@ export class BeautyUniverse {
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
-    if (this.material) this.material.uniforms.uAspect.value = this.camera.aspect;
+    if (this.material) {
+      this.material.uniforms.uAspect.value = this.camera.aspect;
+      // Match the desktop plume width without changing the vertical fall or star field.
+      this.material.uniforms.uDustAspect.value = window.matchMedia('(max-width:760px)').matches
+        ? DESKTOP_DUST_REFERENCE_WIDTH / height
+        : this.camera.aspect;
+    }
     this.render();
   }
 
