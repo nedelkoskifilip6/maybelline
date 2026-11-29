@@ -94,6 +94,19 @@ const fitTransitionCaption=()=>{
 fitTransitionCaption();
 void document.fonts.ready.then(fitTransitionCaption);
 
+// Fit the mobile campaign label without moving the support line or its arrow.
+const heroTaglines=select('.hero-taglines');
+const fitHeroTaglines=()=>{
+  heroTaglines.style.setProperty('--hero-boundaries-scale','1');
+  const leadWidth=select('.hero-tagline').getBoundingClientRect().width;
+  const labelWidth=select('.hero-mobile-boundaries').getBoundingClientRect().width;
+  if(leadWidth>0&&labelWidth>0){
+    heroTaglines.style.setProperty('--hero-boundaries-scale',String(leadWidth/labelWidth));
+  }
+};
+fitHeroTaglines();
+void document.fonts.ready.then(fitHeroTaglines);
+
 const timeline = gsap.timeline({scrollTrigger:{trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:reduced ? true : .65}});
 // The visual plate is a disclosed concept still. This morph is procedural;
 // authentic footage tracking must be registered only after a film is supplied.
@@ -124,6 +137,7 @@ timeline.eventCallback('onUpdate',()=>{
   const fallback=document.querySelector<HTMLElement>('.starfield-fallback');if(fallback)fallback.style.opacity=String(Math.max(0,(timeline.progress()-.25)/.6));
 });
 mobileHeroQuery.addEventListener('change',updateHeroEdgeColor);
+mobileHeroQuery.addEventListener('change',fitHeroTaglines);
 updateHeroEdgeColor();
 universe.setCategory('blush');
 
@@ -260,4 +274,4 @@ const finaleTrigger=ScrollTrigger.create({trigger:'.finale',start:'top bottom',e
 drawFinale();
 window.addEventListener('resize',drawFinale,{passive:true});
 window.addEventListener('load',()=>{ScrollTrigger.refresh();alignEmitter();if(location.hash)scrollToSection(location.hash);},{once:true});
-window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);});
+window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);});

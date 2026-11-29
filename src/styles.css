@@ -50,3 +50,11 @@
 @media(max-width:760px){
   .hero-copy,.hero-bottom{text-shadow:0 1px 8px rgba(0,0,0,.45);}
 }
+
+/* Echo the desktop campaign label beneath the mobile support line. */
+.hero-mobile-boundaries{display:none;}
+@media(max-width:760px){
+  .hero-taglines{position:relative;flex-shrink:0;}
+  .hero-tagline{display:block;width:max-content;}
+  .hero-action .hero-mobile-boundaries{display:block;position:absolute;top:calc(100% + 4px);left:0;width:max-content;white-space:nowrap;font-size:calc(.75rem * var(--hero-boundaries-scale,.85));font-weight:500;line-height:1.4;letter-spacing:.08em;word-spacing:normal;}
+}
