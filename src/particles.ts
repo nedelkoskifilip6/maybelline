@@ -305,8 +305,8 @@ export class BeautyUniverse {
       this.material.uniforms.uAspect.value = this.camera.aspect;
       // Use a lighter mobile brush stream while retaining the full star field.
       this.material.uniforms.uDustDensity.value = window.matchMedia('(max-width:760px)').matches ? .15 : .24;
-      // Keep the same viewport-relative brush spread on mobile and desktop.
-      this.material.uniforms.uDustAspect.value = this.camera.aspect;
+      // Add a little mobile width while keeping the desktop plume unchanged.
+      this.material.uniforms.uDustAspect.value = this.camera.aspect * (window.matchMedia('(max-width:760px)').matches ? 1.2 : 1);
     }
     this.render();
   }
