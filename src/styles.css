@@ -87,13 +87,14 @@
 
 /* Use the supplied logo artwork with transparent lettering on every surface. */
 .wordmark{width:220px;max-width:100%;flex-shrink:0;line-height:0;}
+.site-header>.wordmark{width:180px;}
 .brand-logo{display:block;width:100%;height:auto;object-fit:contain;}
 .small-wordmark{display:block;width:150px;max-width:none;flex-shrink:0;line-height:0;}
 .small-wordmark .brand-logo,.menu-dialog .brand-logo{filter:brightness(0);}
 footer .wordmark{width:170px;}
-@media(max-width:1100px){.site-header>.wordmark{width:155px;}}
+@media(max-width:1100px){.site-header>.wordmark{width:130px;}}
 @media(max-width:760px){
-  .site-header>.wordmark{width:180px;}
+  .site-header>.wordmark{width:145px;}
   .dialog-bar .wordmark{width:190px;}
   .small-wordmark{width:110px;}
   footer .wordmark{width:150px;}
