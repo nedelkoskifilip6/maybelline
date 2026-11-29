@@ -79,3 +79,8 @@
   .hero-eyebrow-line{display:block;width:max-content;white-space:nowrap;text-align:left;letter-spacing:.06em;word-spacing:normal;}
   .hero-eyebrow-line + .hero-eyebrow-line{font-size:calc(1em * var(--hero-eyebrow-scale,.82));}
 }
+
+/* Keep the mobile universe introduction smaller and on one line. */
+@media(max-width:760px){
+  .universe-copy>.eyebrow{font-size:clamp(.5625rem,2.5vw,.6875rem);letter-spacing:.06em;max-width:none;white-space:nowrap;}
+}
