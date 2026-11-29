@@ -66,8 +66,8 @@ const alignEmitter = () => {
   const extraHeight=imageHeight*scale-boxHeight;
   emitterCenterX=(image.offsetLeft+boxWidth/2)/rect.width;
   emitterCenterY=(image.offsetTop+boxHeight/2)/rect.height;
-  emitterX=(image.offsetLeft+imageWidth*scale*(mobile?.495:.712)-excess*positionX)/rect.width;
-  emitterY=(image.offsetTop+imageHeight*scale*(mobile?.30:.410)-extraHeight*positionY)/rect.height;
+  emitterX=(image.offsetLeft+imageWidth*scale*(mobile?.592:.712)-excess*positionX)/rect.width;
+  emitterY=(image.offsetTop+imageHeight*scale*(mobile?.217:.410)-extraHeight*positionY)/rect.height;
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
   universe.resize();
 };
