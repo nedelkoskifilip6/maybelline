@@ -72,3 +72,10 @@
   .site-header .menu-trigger{display:none;}
   .universe-copy h2{font-size:clamp(5rem,11vw,12rem);}
 }
+
+/* Match the two mobile eyebrow lines through font size, with natural spacing. */
+@media(max-width:760px){
+  .hero-copy>.hero-eyebrow{display:grid;justify-items:start;gap:.12em;white-space:normal;font-size:clamp(.875rem,3.8vw,1rem);line-height:1.25;}
+  .hero-eyebrow-line{display:block;width:max-content;white-space:nowrap;text-align:left;letter-spacing:.06em;word-spacing:normal;}
+  .hero-eyebrow-line + .hero-eyebrow-line{font-size:calc(1em * var(--hero-eyebrow-scale,.82));}
+}

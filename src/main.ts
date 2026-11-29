@@ -126,6 +126,22 @@ fitUniverseHeading();
 void document.fonts.ready.then(fitUniverseHeading);
 window.addEventListener('resize',fitUniverseHeading,{passive:true});
 
+// Keep the two mobile attitude lines equally wide without stretching the words.
+const heroEyebrow=select('.hero-eyebrow');
+const [eyebrowLead,eyebrowSupport]=selectAll<HTMLElement>('.hero-eyebrow-line');
+const fitHeroEyebrow=()=>{
+  heroEyebrow.style.removeProperty('--hero-eyebrow-scale');
+  if(!window.matchMedia('(max-width:760px)').matches)return;
+  heroEyebrow.style.setProperty('--hero-eyebrow-scale','1');
+  const leadWidth=eyebrowLead.getBoundingClientRect().width;
+  const supportWidth=eyebrowSupport.getBoundingClientRect().width;
+  if(leadWidth>0&&supportWidth>0){
+    heroEyebrow.style.setProperty('--hero-eyebrow-scale',String(leadWidth/supportWidth));
+  }
+};
+fitHeroEyebrow();
+void document.fonts.ready.then(fitHeroEyebrow);
+
 const timeline = gsap.timeline({scrollTrigger:{trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:reduced ? true : .65}});
 // The visual plate is a disclosed concept still. This morph is procedural;
 // authentic footage tracking must be registered only after a film is supplied.
@@ -157,6 +173,7 @@ timeline.eventCallback('onUpdate',()=>{
 });
 mobileHeroQuery.addEventListener('change',updateHeroEdgeColor);
 mobileHeroQuery.addEventListener('change',fitHeroTaglines);
+mobileHeroQuery.addEventListener('change',fitHeroEyebrow);
 updateHeroEdgeColor();
 universe.setCategory('blush');
 
@@ -294,4 +311,4 @@ const finaleTrigger=ScrollTrigger.create({trigger:'.finale',start:'top bottom',e
 drawFinale();
 window.addEventListener('resize',drawFinale,{passive:true});
 window.addEventListener('load',()=>{ScrollTrigger.refresh();alignEmitter();if(location.hash)scrollToSection(location.hash);},{once:true});
-window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);window.removeEventListener('resize',fitUniverseHeading);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);});
+window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);window.removeEventListener('resize',fitUniverseHeading);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);mobileHeroQuery.removeEventListener('change',fitHeroEyebrow);});
