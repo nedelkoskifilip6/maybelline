@@ -19,7 +19,9 @@
       "hero-beauty-mobile-natural-brush.jpg",
       "hero-beauty-wide-natural-brush.jpg",
       "hero-beauty-mobile-natural-hair.jpg",
-      "hero-beauty-wide-natural-hair.jpg"
+      "hero-beauty-wide-natural-hair.jpg",
+      "hero-beauty-mobile-natural-ear.jpg",
+      "hero-beauty-wide-natural-ear.jpg"
     ],
     "promptsFile": "IMAGE-PROMPTS.txt"
   },
@@ -254,6 +256,26 @@
       "hero-beauty-wide-natural-hair.jpg"
     ],
     "description": "Local temple/ear hair above brush retouched into natural coherent locks, reducing wire-like loops. Original natural-brush targets retained; satin ferrule, framing and bristle source visually preserved, registration unchanged.",
+    "dimensions": {
+      "mobile": [
+        1024,
+        1536
+      ],
+      "desktop": [
+        1672,
+        941
+      ]
+    },
+    "promptFile": "IMAGE-PROMPTS.txt"
+  },
+  "earNaturalnessUpdate": {
+    "date": "2026-11-29",
+    "tool": "Built-in image_gen.imagegen precise-object edit",
+    "files": [
+      "hero-beauty-mobile-natural-ear.jpg",
+      "hero-beauty-wide-natural-ear.jpg"
+    ],
+    "description": "Local visible ear and immediately surrounding hair/skin border corrected for coherent cartilage folds, soft shadows and natural hair occlusion. Original natural-hair targets retained; face, framing and brush source visually preserved, registration unchanged.",
     "dimensions": {
       "mobile": [
         1024,
