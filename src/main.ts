@@ -49,7 +49,7 @@ window.setTimeout(()=>{
 },100);
 const mm = gsap.matchMedia();
 let category: Category = 'blush';
-let emitterX=.735,emitterY=.435;
+let emitterX=.712,emitterY=.410;
 let emitterCenterX=.5,emitterCenterY=.5;
 const positionEmitter=(scale=1)=>universe.setOrigin(emitterCenterX+(emitterX-emitterCenterX)*scale,emitterCenterY+(emitterY-emitterCenterY)*scale);
 const alignEmitter = () => {
@@ -66,8 +66,8 @@ const alignEmitter = () => {
   const extraHeight=imageHeight*scale-boxHeight;
   emitterCenterX=(image.offsetLeft+boxWidth/2)/rect.width;
   emitterCenterY=(image.offsetTop+boxHeight/2)/rect.height;
-  emitterX=(image.offsetLeft+imageWidth*scale*(mobile?.495:.735)-excess*positionX)/rect.width;
-  emitterY=(image.offsetTop+imageHeight*scale*(mobile?.30:.435)-extraHeight*positionY)/rect.height;
+  emitterX=(image.offsetLeft+imageWidth*scale*(mobile?.495:.712)-excess*positionX)/rect.width;
+  emitterY=(image.offsetTop+imageHeight*scale*(mobile?.30:.410)-extraHeight*positionY)/rect.height;
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
   universe.resize();
 };

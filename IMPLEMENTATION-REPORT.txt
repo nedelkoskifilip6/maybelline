@@ -119,3 +119,7 @@ Hero support copy is one unbroken line. Transition copy uses two smaller no-wrap
 Mobile hero refinement — 2026-11-29
 Mobile portrait layout box is118% of the stage height, aligned top, cropping more lower burgundy from the existing mobile still. Overlaid gradients are limited to bottom28%/18%. The NEW YORK ATTITUDE. LIMITLESS EXPRESSION. eyebrow is one no-wrap line with responsive typography. Dust registration uses the actual image layout box and its transform center to retain brush alignment as it scales. Desktop image layout remains100% of stage height.
 Verified browser at320x640 and390x844: no horizontal overflow, eyebrow one line; scroll transition and desktop crop verified. Production build passed.
+
+
+Desktop brush emission alignment — 2026-11-29
+Desktop origin moved from(.735,.435) to(.712,.410), approximately39px left/23px up in the1672x941 source plate, immediately below the lower-right bristle edge to match mobile's brush-relative placement. Mobile origin(.495,.30), crop registration and particle behavior preserved.
