@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#26070e" />
+  <meta name="description" content="One touch. Infinite possibilities. An independent, interactive beauty concept inspired by Maybelline New York." />
+  <title>Maybelline — Beauty Beyond Reality</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111014'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial' font-size='42' fill='white'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="./media/hero-beauty.jpg" media="(min-width:761px)" />
+  <link rel="preload" as="image" href="./media/hero-beauty-mobile.jpg" media="(max-width:760px)" />
+  <link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip-link" href="#makeup">Skip to makeup</a>
+  <header class="site-header" id="site-header">
+    <a class="wordmark" href="#discover" aria-label="Maybelline New York, back to the beginning">MAYBELLINE<span>NEW YORK</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#discover">Discover</a><a href="#makeup">Makeup</a><a href="#experience">The Experience</a><a href="#collections">Collections</a>
+    </nav>
+    <button class="menu-trigger" type="button" aria-label="Open menu" aria-haspopup="dialog"><span>Menu</span><i aria-hidden="true"></i></button>
+  </header>
+  <main>
+    <section class="cinema" id="discover" aria-label="Beauty beyond reality, an interactive journey">
+      <div class="cinema-stage">
+        <picture class="hero-plate"><source media="(max-width:760px)" srcset="./media/hero-beauty-mobile.jpg" /><img class="hero-image" src="./media/hero-beauty.jpg" alt="An original editorial portrait: a soft brush touches a model's rose-blushed cheek, releasing a delicate cloud of powder." fetchpriority="high" width="1672" height="941" /></picture>
+        <div class="cinema-atmosphere" aria-hidden="true"></div>
+        <canvas id="beauty-universe" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="eyebrow">New York attitude. Limitless expression.</p>
+          <h1>BEAUTY<br>BEYOND<br><span>REALITY.</span></h1>
+          <div class="hero-action"><p>One touch.<br>Infinite possibilities.</p><a href="#experience" class="round-link" aria-label="Discover the experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6" /></svg></a></div>
+        </div>
+        <div class="hero-bottom"><p>BEAUTY WITHOUT BOUNDARIES</p><span class="scroll-prompt"><span></span>Scroll to transform</span><button type="button" class="media-note" data-open-production>Editorial still · About the film</button></div>
+        <div class="transition-caption" aria-hidden="true">A TOUCH OF COLOR.<br>A WORLD OF POSSIBILITY.</div>
+        <div class="universe-copy" id="experience">
+          <p class="eyebrow">From a single touch, everything expands.</p>
+          <h2>A UNIVERSE<br>OF <em>COLOR.</em></h2>
+          <p class="universe-description">Every shade holds a world of possibility.</p>
+          <a class="pill light" href="#constellations">Explore the universe</a>
+        </div>
+        <div class="universe-controls" id="constellations">
+          <p class="eyebrow">Find your constellation</p>
+          <div class="constellation-tabs" role="group" aria-label="Makeup constellations">
+            <button type="button" data-category="face" aria-pressed="false">Face</button><button type="button" data-category="lips" aria-pressed="false">Lips</button><button type="button" data-category="eyes" aria-pressed="false">Eyes</button><button type="button" data-category="blush" aria-pressed="true">Blush</button><button type="button" data-category="complexion" aria-pressed="false">Complexion</button>
+          </div>
+          <div class="constellation-detail" aria-live="polite"><span id="constellation-text">A little pigment. A whole new perspective.</span><a href="#makeup" id="constellation-link">Meet your color</a></div>
+        </div>
+        <div class="cinema-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+    <section class="manifesto" aria-label="Our beauty manifesto">
+      <p class="eyebrow">Beauty is a feeling. Make it yours.</p>
+      <h2>NOTHING ABOUT YOU<br>IS <span>ORDINARY.</span></h2>
+      <div class="manifesto-bottom"><span class="small-wordmark">MAYBELLINE NEW YORK</span><p>Color outside the expected.<br>Express every version of you.</p></div>
+    </section>
+    <section class="blush-section" id="makeup" aria-labelledby="blush-title">
+      <div class="blush-portrait image-reveal"><img src="./media/blush-portrait.jpg" alt="Original editorial portrait of a model with luminous coral blush and natural skin texture." loading="lazy" width="1024" height="1536" /><span class="image-caption">THE ART OF BLUSH</span><div class="portrait-wipe" aria-hidden="true"></div></div>
+      <div class="blush-story"><p class="eyebrow">Let your cheeks do the talking.</p><h2 id="blush-title">FEEL<br>THE<br><em>COLOR.</em></h2><div class="blush-story-bottom"><span class="pigment-mark" aria-hidden="true"></span><div><p>A soft flush. A bold mood.<br>A little color changes everything.</p><a class="text-link" href="#shade-experience">Find your blush</a></div></div></div>
+    </section>
+    <section class="shade-section" id="shade-experience" aria-labelledby="shade-title">
+      <div class="section-heading"><p class="eyebrow">Your mood. Your pigment.</p><h2 id="shade-title">PICK YOUR<br><em>PERSONALITY.</em></h2><p>Meet the Cheek Heat shades.<br>A visual color explorer, made for play.</p></div>
+      <div class="shade-stage" id="shade-stage"><div class="shade-pigment" aria-hidden="true"><img src="./media/shade-pigment.png" alt="" loading="lazy" width="850" height="850" /></div><span class="shade-large-name" aria-hidden="true">NUDE BURN</span><div class="shade-selection"><p class="eyebrow">Cheek Heat · Gel-Cream Blush</p><h3 id="shade-name">Nude Burn</h3><p id="shade-number">Shade 15</p></div><div class="shade-swatches" role="group" aria-label="Cheek Heat shades" id="shade-swatches"></div></div>
+      <div class="shade-footnote"><p>Screen colors are illustrative. This is a shade explorer, not a virtual try-on.</p><a class="text-link" href="https://www.maybelline.com/face-makeup/blush-and-bronzer/cheek-heat-gel-cream-blush" target="_blank" rel="noopener noreferrer">See official shades</a></div>
+    </section>
+    <section class="eye-campaign" aria-labelledby="eye-title"><div class="eye-image-wrap"><img src="./media/eye-macro.jpg" alt="An extreme editorial close-up of an eye, with defined black eyeliner and long lashes." loading="lazy" width="1536" height="1024" /></div><div class="eye-copy"><p class="eyebrow">Beauty in motion</p><h2 id="eye-title">ALL EYES.<br><span>ON YOU.</span></h2><a class="pill light" href="#collections" data-filter-link="eyes">Discover eyes</a></div><span class="eye-caption">A NEW PERSPECTIVE ON EXPRESSION.</span></section>
+    <section class="collection-section" id="collections" aria-labelledby="collection-title">
+      <div class="collection-heading"><div><p class="eyebrow">The makeup edit</p><h2 id="collection-title">YOUR NEXT<br><em>OBSESSION.</em></h2></div><p>Real icons. Endless expression.<br>Explore the Maybelline lineup.</p></div>
+      <div class="collection-filters" role="group" aria-label="Filter makeup products"><button data-filter="all" aria-pressed="true">The edit</button><button data-filter="face" aria-pressed="false">Face</button><button data-filter="lips" aria-pressed="false">Lips</button><button data-filter="eyes" aria-pressed="false">Eyes</button></div>
+      <div class="product-editorial" id="product-editorial" aria-live="polite"></div>
+      <p class="product-rights-note">Explore verified product details on Maybelline. Original pigment studies accompany this independent edit.</p>
+    </section>
+    <section class="gallery-section" aria-labelledby="gallery-title"><div class="gallery-title"><p class="eyebrow">The beauty journal</p><h2 id="gallery-title">NO RULES.<br>JUST <em>EXPRESSION.</em></h2></div><div class="gallery-grid"><button type="button" class="gallery-item gallery-lips" data-gallery="./media/lips-macro.jpg" data-caption="COLOR THAT SPEAKS. An original editorial study in gloss and pigment."><img src="./media/lips-macro.jpg" alt="Glossy oxblood lips in an original editorial macro photograph." loading="lazy" width="1024" height="1536" /><span>COLOR THAT SPEAKS.<small>A study in gloss & pigment</small></span></button><div class="gallery-statement"><p>BEAUTY<br>HAS NO<br><em>FINISH LINE.</em></p><span class="eyebrow">Keep becoming.</span></div><button type="button" class="gallery-item gallery-portrait" data-gallery="./media/gallery-portrait.jpg" data-caption="EVERY SIDE OF YOU. An original editorial study in luminous color."><img src="./media/gallery-portrait.jpg" alt="An original fashion beauty portrait with expressive makeup and luminous skin." loading="lazy" width="1024" height="1536" /><span>EVERY SIDE OF YOU.<small>Expression, without limits</small></span></button></div></section>
+    <section class="finale" aria-labelledby="finale-title"><img src="./media/finale-portrait.jpg" alt="An original editorial portrait: a model in black, her rose makeup catching the light against a dark backdrop." loading="lazy" width="1536" height="1024" /><canvas id="finale-dust" aria-hidden="true"></canvas><div class="finale-copy"><p class="eyebrow">Every look begins with possibility.</p><h2 id="finale-title">YOUR BEAUTY.<br>YOUR <em>UNIVERSE.</em></h2><a class="pill light" href="#collections">Discover the collection</a></div><footer><a class="wordmark" href="#discover">MAYBELLINE<span>NEW YORK</span></a><p>Independent portfolio concept inspired by Maybelline New York.<br>Not affiliated with or endorsed by Maybelline or L'Oréal.</p><button class="credits-trigger" type="button">Credits & concept</button><a href="#discover" class="back-top">Back to top</a></footer></section>
+  </main>
+  <dialog class="menu-dialog" aria-labelledby="menu-title"><div class="dialog-bar"><span class="wordmark">MAYBELLINE<span>NEW YORK</span></span><button class="dialog-close" type="button" aria-label="Close menu">Close <span>×</span></button></div><p class="eyebrow" id="menu-title">A world of possibility</p><nav aria-label="Expanded navigation"><a href="#discover">Discover</a><a href="#experience">The Experience</a><a href="#makeup">The Art of Blush</a><a href="#shade-experience">Find Your Shade</a><a href="#collections">The Makeup Edit</a></nav><p class="menu-disclaimer">An independent beauty portfolio concept.</p></dialog>
+  <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title"><button type="button" class="dialog-close" aria-label="Close information">Close <span>×</span></button><div id="info-content"></div></dialog>
+  <dialog class="gallery-dialog" aria-label="Beauty editorial photograph"><button type="button" class="dialog-close" aria-label="Close photograph">Close <span>×</span></button><img src="" alt="" /><p></p></dialog>
+</body>
+</html>

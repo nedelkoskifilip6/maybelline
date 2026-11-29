@@ -1,0 +1,14 @@
+{
+  "name": "maybelline-beauty-beyond-reality",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": { "gsap": "latest", "three": "latest" },
+  "devDependencies": { "@types/three": "latest", "typescript": "latest", "vite": "latest" }
+}

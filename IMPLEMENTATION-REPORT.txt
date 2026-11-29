@@ -1,0 +1,111 @@
+MAYBELLINE — IMPLEMENTATION REPORT
+28 November 2026
+
+Working website delivered with Vite + TypeScript, GSAP ScrollTrigger and Three.js.
+The build is fully static, with relative asset paths and a manual GitHub Pages
+workflow. No other portfolio project was modified.
+
+Completed experience
+• Full viewport, edge-to-edge beauty opening and separate mobile framing.
+• A genuine procedural powder-to-star transformation: the same seeded particles
+  change position, size, color and luminosity under reversible native scrolling.
+• Interactive universe categories, responsive product discovery and filters.
+• Blush chapter, four verified Cheek Heat shade names, tactile texture studies.
+• Eye editorial, authentic licensed Lifter Plump / Affinitone photographs,
+  product details with primary source links, editorial lightbox gallery,
+  dust-to-light portrait finale and required independence disclaimer.
+• Local fonts, deferred graphics loading, lazy secondary photography,
+  2800 desktop / 900 mobile particles, capped rendering resolution,
+  hidden-tab pause, WebGL fallback, keyboard accessible dialogs, destination
+  focus and a reduced-motion rendering path.
+
+Verified
+• TypeScript and production build passed.
+• Production HTTP response: 200.
+• Browser layouts checked at 1440×900, 390×844 and 320×740.
+• No horizontal page overflow at those checked widths.
+• No browser console warnings or errors in the checked flows.
+• Native menu, Escape and close controls, category selection and category-to-
+  product navigation, product filtering/details, shade selection, gallery
+  enlargement, credits, finale navigation and back-to-top were exercised.
+• Forward and reverse scrolling restored the opening/universe scenes.
+• Reduced-motion mode was checked with the explicit preview override.
+• Loaded editorial and product images were inspected in the browser.
+
+Limits of verification
+This is browser QA in the available in-app browser, not a real-device battery
+or exhaustive cross-browser performance certification. WebGL failure handling
+is implemented but was not induced on a separate GPU/browser. The large
+Three.js vendor chunk is deferred and compressed to about 130 KB over gzip;
+Vite still emits its standard 500 KB uncompressed chunk-size advisory.
+
+Media status — required before calling the cinematic brief complete
+The Hero currently uses an explicitly disclosed original AI editorial still.
+Authentic moving beauty footage with the precise visible powder release was
+not found under verified usable rights. The inspected application clip lacked
+visible powder and was excluded. No still is represented as a real film.
+
+The live particle transformation is implemented. Authentic footage-to-particle
+tracking/registration, the specified giant blush-product powder-wave shot,
+and the eye-to-mascara film remain production dependencies. They need properly
+licensed footage/packshots, macro powder plates/mattes and prepared transitions.
+The current blush reveal and eye campaign are photography-based treatments.
+Cheek Heat / Sky High texture studies are clearly marked, not fabricated
+packshots. Exact VFX media requirements and replacement points are in README.txt.
+
+Sources and rights
+ASSETS.json records verified product/shade sources, licensed photo sources,
+and the production dependency. IMAGE-PROMPTS.txt contains the exact original
+ImageGen prompts. Screen colors are illustrative, not a measured shade match
+or a virtual try-on. No unverified price, stock or availability is claimed.
+
+Update — falling powder beneath the brush
+The Hero now continuously emits a narrow stream of rose powder below the lower
+bristle edge. Grain lifetimes accelerate downward and fade before recycling.
+Emission coordinates account for desktop/mobile crops and the Hero's animated
+scale. A separate flow clock slows during the early scroll handoff, preserving
+particle phase through the existing powder-to-star morph. Reverse scroll resumes
+the falling stream. Reduced-motion visitors retain the static alternative.
+TypeScript/production build and desktop/mobile browser checks passed. Two
+screenshots of the idle powder region differed, confirming live motion; the
+universe reveal and source placement were inspected at desktop and 390px width.
+
+Update — subtle glints and a rightward source adjustment
+Shifted the falling-powder source a little farther right in both desktop and
+mobile compositions. Sparse warm champagne highlights now shimmer among the
+falling grains. Glints inherit particle lifetimes, respect reduced motion,
+and blend into the existing star material without a separate particle layer.
+Production build and desktop/mobile browser checks passed without console errors.
+
+Update — persistent navigation
+The main header stays fixed at the top throughout scrolling. After the initial
+24px it compacts to 80px on desktop / 72px on mobile and gains a dark translucent
+background for contrast over light sections. Mobile anchor spacing keeps target
+content below the header. Native dialogs remain above navigation.
+Production build passed. Desktop and 390px mobile browser checks confirmed the
+header stays at viewport top after scrolling, menu dialogs open from lower
+chapters, anchor destinations remain clear, and no console errors were reported.
+
+Update — transparent navigation through the cinematic opening
+The fixed header now has no background, shadow or backdrop blur throughout the
+Hero and universe. Its existing dark treatment starts only when the 'Beauty is
+a feeling. Make it yours' manifesto reaches the header's lower edge, and remains
+through subsequent sections. Reverse scrolling removes it at the same boundary.
+The threshold follows the section and recalculates for responsive layouts.
+This replaces the earlier 24px activation threshold. Build and desktop/mobile
+browser checks passed; transparency, section activation, later-section persistence
+and reverse navigation were verified without console errors.
+
+29 November 2026 — Elegant Grotesk reference treatment
+Applied the user's selected treatment 02: regular, normal-width sans lettering
+on the Hero and all major chapter headings, large editorial labels, menu titles
+and dialog titles. DM Sans Regular 400 is used to reproduce that visual direction;
+the reference describes a style rather than providing a separate font file.
+Responsive sizes and leading were adjusted to fit the wider letterforms.
+The green emoji asterisk in the beauty gallery was removed from the markup and
+its unused styles were removed. The central editorial statement was rebalanced.
+The main headline font is preloaded locally. Brand wordmarks are preserved.
+TypeScript and production build passed. Browser checks at 320, 390, 768, 1280 and
+1440px confirmed no page overflow or overflowing major headings. The new Hero
+and gallery were visually inspected, the symbol's absence was confirmed, and
+no console errors were reported.

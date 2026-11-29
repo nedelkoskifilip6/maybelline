@@ -1,0 +1,205 @@
+{
+  "checkedOn": "2026-11-28",
+  "generatedImages": {
+    "tool": "Built-in ImageGen",
+    "status": "Original AI-generated editorial stills and texture studies; not official campaigns, commercial footage, brand formula demonstrations or measured shade samples.",
+    "files": [
+      "hero-beauty.jpg",
+      "hero-beauty-mobile.jpg",
+      "blush-portrait.jpg",
+      "eye-macro.jpg",
+      "lips-macro.jpg",
+      "gallery-portrait.jpg",
+      "finale-portrait.jpg",
+      "blush-pigment.jpg",
+      "mascara-pigment.jpg",
+      "shade-pigment.png"
+    ],
+    "promptsFile": "IMAGE-PROMPTS.txt"
+  },
+  "licensedPhotography": [
+    {
+      "id": "lifter-plump-editorial",
+      "product": "Lifter Plump",
+      "creator": "Madalina Enache",
+      "page": "https://www.pexels.com/photo/a-bottle-of-lip-gloss-with-a-pink-background-27462662/",
+      "media": "https://images.pexels.com/photos/27462662/pexels-photo-27462662.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "credit": "Photography: Madalina Enache / Pexels",
+      "visualVerification": "Real bottle clearly labelled LIFTER PLUMP / MAYBELLINE NEW YORK, pink backdrop and real pepper flakes. Portrait editorial shot with generous negative space above. Exact shade not visible; do not label it as a specific shade.",
+      "useNote": "Suitable for editorial product photography, not a shade-matched product image. Official US product page currently says DISCONTINUED for selected Red Flag variant; do not claim availability.",
+      "officialProductPage": "https://www.maybelline.com/lip-makeup/lip-gloss/lifter-plump-lip-plumping-gloss-makeup"
+    },
+    {
+      "id": "affinitone-editorial",
+      "product": "Affinitone foundation",
+      "creator": "Andrey Ilkevich",
+      "page": "https://unsplash.com/photos/maybelline-affinitone-foundation-tube-on-white-background-UCVtMBXGvq8",
+      "media": "https://images.unsplash.com/photo-1757338495133-033446da1f97?auto=format&fit=max&w=1600&q=85",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "credit": "Photography: Andrey Ilkevich / Unsplash",
+      "visualVerification": "Real Maybelline Affinitone tube, printed number 02 visible. Bright white portrait image with diagonally placed tube. Shade name not verified from an official product page; do not invent it.",
+      "useNote": "Editorial archive/product photograph. Do not infer current availability or foundation performance from a photo."
+    }
+  ],
+  "verifiedProducts": [
+    {
+      "name": "Fit Me Blush",
+      "category": "Blush",
+      "summary": "A blendable powder blush with a natural radiant finish.",
+      "page": "https://www.maybelline.com/face-makeup/blush-and-bronzer/fit-me-blush?variant=Pink",
+      "verifiedShadeNames": [
+        "Buff",
+        "Nude",
+        "Mauve",
+        "Pink",
+        "Rose",
+        "Coral",
+        "Peach",
+        "Plum",
+        "Wine",
+        "Berry"
+      ],
+      "selectedShade": "Pink",
+      "selectedShadeNumber": "25",
+      "imageRights": "Official packshot is reference-only; no reuse permission verified."
+    },
+    {
+      "name": "Cheek Heat Gel-Cream Blush",
+      "category": "Blush",
+      "summary": "Water-based gel-cream blush for buildable color with a soft dewy finish.",
+      "page": "https://www.maybelline.com/face-makeup/blush-and-bronzer/cheek-heat-gel-cream-blush-face-makeup?variant=Rose+Flush",
+      "verifiedShadeNames": [
+        "Nude Burn",
+        "Rose Flush",
+        "Fuchsia Spark",
+        "Berry Flame"
+      ],
+      "selectedShade": "Rose Flush",
+      "selectedShadeNumber": "20",
+      "officialPackshotReferenceOnly": "https://www.maybelline.com/-/media/project/loreal/brand-sites/mny/americas/us/face-makeup/blush-bronzer/cheek-heat-gel-cream-blush-face-makeup/primary-packshot-update-2021/maybelline_cheek_heat-rose-flush-041554578195_cf_av50_760x1130.jpg",
+      "imageRights": "No open reuse license verified; not downloaded for site use."
+    },
+    {
+      "name": "Lash Sensational Sky High Washable Mascara",
+      "category": "Eyes",
+      "summary": "Lengthening and volumizing mascara with a flexible brush.",
+      "page": "https://www.maybelline.com/eye-makeup/mascara/lash-sensational-sky-high-washable-mascara-makeup?variant=Very+Black",
+      "verifiedShadeNames": [
+        "Very Black",
+        "Blackest Black",
+        "Space Diamond",
+        "Green Altitude",
+        "Plum Twilight",
+        "Burgundy Haze",
+        "Navy Records",
+        "Cosmic Black",
+        "True Brown",
+        "Blue Mist"
+      ],
+      "selectedShade": "Very Black",
+      "officialPackshotReferenceOnly": "https://www.maybelline.com/-/media/project/loreal/brand-sites/mny/americas/us/eye-makeup/mascara/lash-sensational-sky-high-washable-mascara-makeup/new-2025/maybelline-lash-sensational-sky-high-wsh-801-very-black-041554590500-av12_7859305.jpg",
+      "imageRights": "No open reuse license verified; not downloaded for site use."
+    },
+    {
+      "name": "Super Stay Vinyl Ink Longwear Liquid Lipcolor",
+      "category": "Lips",
+      "summary": "Full-coverage liquid lip color with a high-shine vinyl finish.",
+      "page": "https://www.maybelline.com/lip-makeup/lipstick/super-stay-vinyl-ink-longwear-liquid-lipstick",
+      "verifiedShadeNamesSubset": [
+        "Lippy",
+        "Peachy",
+        "Coy",
+        "Red-Hot",
+        "Unrivaled",
+        "Cheeky",
+        "Witty",
+        "Wicked",
+        "Royal",
+        "Captivated",
+        "Charmed",
+        "Golden",
+        "Peppy",
+        "Punchy",
+        "Fearless",
+        "Rogue",
+        "Upbeat",
+        "Sultry",
+        "Edgy",
+        "Striking"
+      ],
+      "selectedShade": "Red-Hot",
+      "selectedShadeNumber": "25",
+      "officialPackshotReferenceOnly": "https://www.maybelline.com/-/media/project/loreal/brand-sites/mny/americas/us/lips-makeup/lipstick/super-stay-vinyl-ink-longwear-liquid-lipstick/new-images/packshots/398535187-maybelline-superstay-vinyl-ink-global-25-red-hot-041554070989-primary-1.jpg",
+      "imageRights": "No open reuse license verified; not downloaded for site use."
+    },
+    {
+      "name": "Fit Me Matte + Poreless Foundation",
+      "category": "Complexion",
+      "summary": "Medium-coverage liquid foundation with an oil-free formula and a natural matte finish.",
+      "page": "https://www.maybelline.com/face-makeup/foundation-makeup/fit-me-matte-poreless-foundation?variant=118",
+      "selectedShade": "Light Beige",
+      "selectedShadeNumber": "118",
+      "officialPackshotReferenceOnly": "https://www.maybelline.com/-/media/project/loreal/brand-sites/mny/americas/us/face-makeup/foundation/fit-me-matte-poreless-foundation/light-beige/maybelline-fit-me-matte-poreless-118-light-beige-041554439462-av11.jpg",
+      "imageRights": "No open reuse license verified; not downloaded for site use."
+    },
+    {
+      "name": "Lifter Gloss",
+      "category": "Lips",
+      "summary": "Hyaluronic-acid lip gloss with a high-shine finish.",
+      "page": "https://www.maybelline.com/lip-makeup/lip-gloss/lifter-gloss-lip-gloss-makeup-with-hyaluronic-acid",
+      "verifiedShadeNamesSubset": [
+        "Pearl",
+        "Ice",
+        "Reef",
+        "Silk",
+        "Moon",
+        "Stone",
+        "Petal",
+        "Topaz",
+        "Brass",
+        "Opal",
+        "Heat",
+        "Gummy Bear",
+        "Sweetheart",
+        "Bubblegum",
+        "Taffy",
+        "Honey",
+        "Caramel",
+        "Maple",
+        "Toast",
+        "Toffee"
+      ],
+      "imageRights": "Use licensed Wikimedia photograph above without asserting its unknown shade."
+    }
+  ],
+  "heroProductionDependency": {
+    "status": "No exact matching licensed free Hero verified. Do not substitute the inspected clip for the specified powder-release shot.",
+    "required": "Original or licensed 4K beauty close-up of an adult woman slowly sweeping rose blush onto her cheek with a soft rounded brush, with clearly visible airborne powder. A powder-release frame, tracking/emission coordinates, and clean powder matte or plate are needed to match procedural emission convincingly."
+  },
+  "guardrails": [
+    "All product facts above were checked against official brand pages; no local pricing, stock status or regional availability is asserted.",
+    "On-screen swatch colors can be original interpretive art direction only and must not be described as measured product color or accurate virtual try-on.",
+    "No correspondence between licensed model images and Maybelline shades is verified. Do not claim a model wears the selected product.",
+    "Pexels license permits free use and editing but prohibits implying endorsement by depicted people or brands. Keep an independent portfolio disclaimer visible.",
+    "Official Maybelline image URLs establish provenance, not permission to reuse. Do not automatically copy or hotlink those packshots into the published concept."
+  ],
+  "fonts": {
+    "families": [
+      "DM Sans"
+    ],
+    "license": "SIL Open Font License",
+    "source": "https://github.com/google/fonts",
+    "localLicenseFiles": [
+      "public/fonts/dmsans-OFL.txt"
+    ]
+  },
+  "typography": {
+    "referenceStyle": "Elegant Grotesk — treatment 02 in the user-supplied image",
+    "implementedFamily": "DM Sans",
+    "weight": 400,
+    "note": "The reference labels a visual treatment; no separate font file was supplied. Original typefaces and their license files are retained in the source history."
+  }
+}
