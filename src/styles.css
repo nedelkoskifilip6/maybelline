@@ -58,3 +58,10 @@
   .hero-tagline{display:block;width:max-content;}
   .hero-action .hero-mobile-boundaries{display:block;position:absolute;top:calc(100% + 4px);left:0;width:max-content;white-space:nowrap;font-size:calc(.75rem * var(--hero-boundaries-scale,.85));font-weight:500;line-height:1.4;letter-spacing:.08em;word-spacing:normal;}
 }
+
+/* Keep the desktop universe action clear of the constellation panel on short screens. */
+@media(min-width:761px) and (max-height:850px){
+  .universe-copy{inset:clamp(100px,16svh,180px) 0 auto;}
+  .universe-copy h2{font-size:clamp(4rem,min(9.5vw,14svh),10rem);}
+  .universe-controls{bottom:4%;}
+}
