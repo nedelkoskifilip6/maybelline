@@ -4,7 +4,6 @@ type BeautyCategory = 'face' | 'lips' | 'eyes' | 'blush' | 'complexion';
 type BeautyUniverseOptions = { reducedMotion?: boolean };
 
 const CATEGORIES: BeautyCategory[] = ['face', 'lips', 'eyes', 'blush', 'complexion'];
-const DESKTOP_DUST_REFERENCE_WIDTH = 1280;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const smoothstep = (min: number, max: number, value: number) => {
   const t = clamp((value - min) / (max - min), 0, 1);
@@ -306,10 +305,8 @@ export class BeautyUniverse {
       this.material.uniforms.uAspect.value = this.camera.aspect;
       // Use a lighter mobile brush stream while retaining the full star field.
       this.material.uniforms.uDustDensity.value = window.matchMedia('(max-width:760px)').matches ? .15 : .24;
-      // Match the desktop plume width without changing the vertical fall or star field.
-      this.material.uniforms.uDustAspect.value = window.matchMedia('(max-width:760px)').matches
-        ? DESKTOP_DUST_REFERENCE_WIDTH / height
-        : this.camera.aspect;
+      // Keep the same viewport-relative brush spread on mobile and desktop.
+      this.material.uniforms.uDustAspect.value = this.camera.aspect;
     }
     this.render();
   }
