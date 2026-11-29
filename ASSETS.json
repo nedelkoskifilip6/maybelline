@@ -289,17 +289,21 @@
     "promptFile": "IMAGE-PROMPTS.txt"
   },
   "providedBranding": {
-    "source": "User attachment Photo1.jpg,2026-11-29",
-    "sourceSHA256": "dc3c4d19002e38b04eec21130b8845f188ee8a72e2c53831260a90eff3201cef",
+    "source": "New user attachment Photo1.jpg,2026-11-29",
+    "sourceSHA256": "b4152a90c4063453286299b0233d458df081154a17e097702fec58afd7e970f1",
     "files": [
-      "maybelline-logo.svg",
-      "maybelline-favicon.svg"
+      "maybelline-logo-clean.svg",
+      "maybelline-favicon-clean.svg"
     ],
-    "method": "Self-contained SVG luminance mask of unchanged original JPEG. Black becomes transparent; original glyph pixels and alignment preserved. Favicon uses first M from same mark. No AI-redrawn mark used.",
+    "method": "Native SVG contour tracing from supplied new artwork at50percent luminance,0.2px simplification;17 glyph outlines plus5 counters. Fully transparent vector background, no font substitution, embedded raster or AI redraw. Favicon uses same first M path.",
     "dimensions": [
-      783,
+      773,
       129
     ],
-    "preparationNotes": "LOGO-PREPARATION.txt"
+    "preparationNotes": "LOGO-PREPARATION.txt",
+    "previousFilesRetained": [
+      "maybelline-logo.svg",
+      "maybelline-favicon.svg"
+    ]
   }
 }

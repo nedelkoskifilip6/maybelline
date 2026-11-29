@@ -1,21 +1,8 @@
-Maybelline supplied logo preparation
-Final method: self-contained SVG luminance mask of the original uploaded JPEG. Black maps to alpha0; white maps to alpha1. Original glyph pixels, spacing, registered mark and right-aligned NEW YORK retained; no AI-redrawn logo used. Small near-black JPEG edge pixels can retain very low opacity.
-Source SHA256: dc3c4d19002e38b04eec21130b8845f188ee8a72e2c53831260a90eff3201cef
-Source dimensions:1280x426
-Visible-glyph bounds: [249, 181, 1015, 293]
-Cropped SVG viewBox: [241, 173, 783, 129]
-Favicon: first M from the exact supplied logo, adaptive dark/light fill on transparent background.
-Hero/model photo and all particle code are untouched.
-Final saved assets:
-public/media/maybelline-logo.svg
-public/media/maybelline-favicon.svg
-
-ImageGen attempts (built-in image_gen.imagegen, transparent_background:true): both rejected because output introduced noisy/grungy edges. Final assets use the original uploaded image via SVG masking, not these outputs.
-
-Rejected attempt 1 prompt:
-Use case: background-extraction. The supplied JPEG is the EDIT TARGET and the exact logo to preserve, not a style reference. Extract the EXISTING white MAYBELLINE registered New York wordmark from its solid black background and return a clean TRANSPARENT PNG. Remove only the black background and black empty margins. Keep every logo glyph, typography, letter spacing, proportions, line thickness and relative alignment identical to the target. The top line reads exactly MAYBELLINE with its tiny registered trademark symbol at the upper-right of the final E; second line reads exactly NEW YORK, right-aligned underneath the latter part of MAYBELLINE, with the same right edge and the same vertical gap as the original. Do not center NEW YORK beneath the whole top line. Preserve the original broad horizontal shape, around6.8:1 for the visible white mark. Retain solid clean white letters with finely antialiased transparent edges, free of black halo, gray fog or JPEG noise. The dark background must be actual alpha0 transparency, not replaced by white, checkerboard or another color. Crop to the actual wordmark with only small even transparent padding (roughly1–2percent of mark width); no giant empty margins. No redesign, no new font, no new icons, no framing lines, no shadow, bevel, texture or additional text. This is a precise extraction of the uploaded logo for a website.
-
-Rejected attempt 2 prompt:
-Create a perfectly CLEAN transparent-background extraction of the exact supplied MAYBELLINE NEW YORK white logo. Keep the precise existing letter shapes, kerning, relative sizes, two-line layout, tiny registered mark, and NEW YORK right-aligned under the last portion of MAYBELLINE. The reference is the source logo to reproduce exactly. Output only smooth solid white logo glyphs on genuine alpha0 transparency, tightly cropped with a little padding. Every area outside the exact white letters must be fully transparent. Letter interiors such as A, B, O and R must have clean transparent counters. Absolutely no grunge, speckles, grain, distress, splatter, fuzzy ghost edges, gray outlines, black remnants, background pixels, shadow or added shapes. Use crisp professional vector-like edge quality. Do not redesign the typeface or move the second line. No black rectangle and no checkerboard painted in the image.
-
-Local native mask-equivalent preview: Local QA preview retained outside published source
+Maybelline supplied logo cleanup,2026-11-29
+Final method: SVG-native contour tracing from the new user-supplied black-and-white logo. No font substitution or AI redraw.
+Source dimensions:1206x335. Foreground contour:50percent luminance (127.5/255), with subpixel interpolation; isolated loops smaller than2squarepx removed. Closed contours simplified conservatively with0.2px tolerance. Output has22 contours:17 letter shapes and5 counters,552vertices. Original letter shape, spacing and right-aligned NEW YORK retained; new source has no registered symbol.
+Final SVGs contain only solid vector paths and transparent background, no embedded raster or black rectangle. Main mark is white; existing CSS makes it black on light surfaces. Favicon reuses the new first M path and adaptive light/dark fill.
+Native vector-path preview checked on burgundy and light backgrounds. All four logo placements and favicon use new asset URLs to avoid stale cache. Model photographs, their markup, CSS layout and particle code are unchanged.
+Source SHA256: b4152a90c4063453286299b0233d458df081154a17e097702fec58afd7e970f1
+ViewBox: [210, 122, 773, 129]
+Final assets: public/media/maybelline-logo-clean.svg, public/media/maybelline-favicon-clean.svg
