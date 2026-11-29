@@ -139,3 +139,7 @@ Restored the original deep burgundy color as a CSS gradient only below the 'One 
 
 Mobile burgundy fade raised — 2026-11-29
 Raised the mobile fade start by8% of stage height above its previous tagline-aligned position (about68px at844px stage height and51px at640px). Same burgundy gradient, opacity transition and portrait retained.
+
+
+Hero lower-viewport background transition — 2026-11-29
+Changed the cinema parent opening color from navy#0a1423 to#1f020b, matching the rendered bottom burgundy fade after its neutral shadow. This covers the area exposed beneath the stable100svh sticky frame by mobile browser viewport changes. The parent background now transitions to navy over the same.12–.57 timeline interval as the atmosphere and reverses with the scene. Stable hero framing, mobile118% portrait crop, fade boundary, typography and particle registration retained. The shared opening-color rule avoids a stale mobile/desktop breakpoint start color during resize.

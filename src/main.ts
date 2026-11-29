@@ -87,6 +87,7 @@ timeline.to('.hero-copy', {autoAlpha:0,y:reduced ? 0 : -45,duration:.17,ease:'no
   .to('.hero-bottom',{autoAlpha:0,duration:.12,ease:'none'},.03)
   .to('.hero-image',{scale:reduced ? 1 : 1.16,autoAlpha:0,duration:.5,ease:'none'},.08)
   .to('.cinema-stage',{'--hero-fade-opacity':0,duration:.5,ease:'none'},.08)
+  .to('.cinema',{backgroundColor:'#0a1423',duration:.45,ease:'none'},.12)
   .to('.cinema-atmosphere',{opacity:1,duration:.45,ease:'none'},.12)
   .to('.transition-caption',{autoAlpha:1,duration:.1,ease:'none'},.23)
   .to('.transition-caption',{autoAlpha:0,y:reduced ? 0 : -25,duration:.13,ease:'none'},.4)
