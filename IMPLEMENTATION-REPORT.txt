@@ -131,3 +131,7 @@ Restored original Barlow Condensed headline family and original heading weights,
 
 Mobile portrait body visibility — 2026-11-29
 Edited the mobile raster with built-in ImageGen to remove the baked burgundy wash over hand, neck, shoulders and upper chest; original raster preserved. Updated mobile picture source/preload to a new versioned filename. Kept1024x1536 framing and brush registration(.495,.30). Removed the mobile colored pseudo-element overlay; only a neutral dark gradient over bottom14% and a small text shadow remain. Desktop imagery and typography unchanged.
+
+
+Mobile lower burgundy fade — 2026-11-29
+Restored the original deep burgundy color as a CSS gradient only below the 'One touch. Infinite possibilities.' line. Top iscalc(85% -19px -.5625rem), matching the current15% hero-copy bottom,38px centered action row and1.125rem tagline line-height. Upper portrait/body remains clear. Fade opacity follows the same.08–.58 scroll interval as the portrait and reverses with it, leaving the universe clear. Desktop visual treatment unchanged.
