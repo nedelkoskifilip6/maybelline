@@ -24,6 +24,7 @@ const vertexShader = /* glsl */ `
   uniform float uFlowTime;
   uniform float uAspect;
   uniform float uDustAspect;
+  uniform float uDustDensity;
   uniform float uPixelRatio;
   uniform float uCameraZ;
   uniform float uSelected;
@@ -61,7 +62,7 @@ const vertexShader = /* glsl */ `
     dust.x += (aPowder.x * age * .85 + sin(uFlowTime * .48 + aSeed * 26.) * age * .025 * uMotion) * uDustAspect;
     dust.z += age * (aSeed - .5) * .25;
     float lifetime = smoothstep(.0, .06, age) * (1. - smoothstep(.66, 1., age));
-    float stream = step(fract(aSeed * 39.73), .24);
+    float stream = step(fract(aSeed * 39.73), uDustDensity);
     float dustVisibility = mix(lifetime * stream, 1., smoothstep(.04, .43, uProgress));
 
     // Small powder arcs preserve the physical source before the camera retreats.
@@ -243,6 +244,7 @@ export class BeautyUniverse {
         uFlowTime: { value: 0 },
         uAspect: { value: 1 },
         uDustAspect: { value: 1 },
+        uDustDensity: { value: .24 },
         uPixelRatio: { value: this.renderer?.getPixelRatio() ?? 1 },
         uCameraZ: { value: 8 },
         uSelected: { value: -1 },
@@ -302,6 +304,8 @@ export class BeautyUniverse {
     this.camera.updateProjectionMatrix();
     if (this.material) {
       this.material.uniforms.uAspect.value = this.camera.aspect;
+      // Use a lighter mobile brush stream while retaining the full star field.
+      this.material.uniforms.uDustDensity.value = window.matchMedia('(max-width:760px)').matches ? .15 : .24;
       // Match the desktop plume width without changing the vertical fall or star field.
       this.material.uniforms.uDustAspect.value = window.matchMedia('(max-width:760px)').matches
         ? DESKTOP_DUST_REFERENCE_WIDTH / height
