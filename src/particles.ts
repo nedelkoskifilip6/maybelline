@@ -159,6 +159,7 @@ export class BeautyUniverse {
   private readonly pointer = new THREE.Vector2();
   private readonly origin = new THREE.Vector2(.648, .570);
   private progress = 0;
+  private dustScale = 1;
 
   constructor(canvas: HTMLCanvasElement, options: BeautyUniverseOptions = {}) {
     this.canvas = canvas;
@@ -276,6 +277,14 @@ export class BeautyUniverse {
     this.pointerTarget.set(Number.isFinite(x) ? clamp(x, -1, 1) : 0, Number.isFinite(y) ? clamp(y, -1, 1) : 0);
   }
 
+  /** Horizontal spread relative to the registered brush in the portrait. */
+  setDustScale(scale: number): void {
+    if (this.disposed) return;
+    this.dustScale = Math.max(.01, scale);
+    if (this.material) this.material.uniforms.uDustAspect.value = this.camera.aspect * this.dustScale;
+    if (this.reducedMotion) this.render();
+  }
+
   /** Optional registration point, in image/screen coordinates from 0 to 1. */
   setOrigin(x: number, y: number): void {
     if (this.disposed) return;
@@ -303,10 +312,9 @@ export class BeautyUniverse {
     this.camera.updateProjectionMatrix();
     if (this.material) {
       this.material.uniforms.uAspect.value = this.camera.aspect;
-      // Use a lighter mobile brush stream while retaining the full star field.
-      this.material.uniforms.uDustDensity.value = window.matchMedia('(max-width:760px)').matches ? .15 : .24;
-      // Add a little mobile width while keeping the desktop plume unchanged.
-      this.material.uniforms.uDustAspect.value = this.camera.aspect * (window.matchMedia('(max-width:760px)').matches ? 1.2 : 1);
+      // Share the desktop density and scale horizontal spread to the visible brush.
+      this.material.uniforms.uDustDensity.value = .24;
+      this.material.uniforms.uDustAspect.value = this.camera.aspect * this.dustScale;
     }
     this.render();
   }

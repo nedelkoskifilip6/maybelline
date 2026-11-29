@@ -27,6 +27,7 @@ let selectedCategory:Category='blush';
 const universe={
   setProgress:(value:number)=>{particleProgress=value;particleEngine?.setProgress(value);},
   setOrigin:(x:number,y:number)=>particleEngine?.setOrigin(x,y),
+  setDustScale:(scale:number)=>particleEngine?.setDustScale(scale),
   resize:()=>particleEngine?.resize(),
   setPointer:(x:number,y:number)=>particleEngine?.setPointer(x,y),
   setCategory:(value:Category)=>{selectedCategory=value;particleEngine?.setCategory(value);},
@@ -69,6 +70,10 @@ const alignEmitter = () => {
   emitterX=(image.offsetLeft+imageWidth*scale*(mobile?.592:.712)-excess*positionX)/rect.width;
   emitterY=(image.offsetTop+imageHeight*scale*(mobile?.217:.410)-extraHeight*positionY)/rect.height;
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
+  // Original bristle widths: mobile218px, desktop245px in the1672px-wide plate.
+  // Match the cloud to the rendered brush, including the existing mobile image crop.
+  const dustScale=mobile ? (218*scale)/(rect.width*(245/1672)) : 1;
+  universe.setDustScale(dustScale);
   universe.resize();
 };
 alignEmitter();
