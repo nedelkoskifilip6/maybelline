@@ -87,19 +87,30 @@ timeline.to('.hero-copy', {autoAlpha:0,y:reduced ? 0 : -45,duration:.17,ease:'no
   .to('.hero-bottom',{autoAlpha:0,duration:.12,ease:'none'},.03)
   .to('.hero-image',{scale:reduced ? 1 : 1.16,autoAlpha:0,duration:.5,ease:'none'},.08)
   .to('.cinema-stage',{'--hero-fade-opacity':0,duration:.5,ease:'none'},.08)
-  .to('.cinema',{'--hero-edge-color':'#0a1423',duration:.45,ease:'none'},.12)
   .to('.cinema-atmosphere',{opacity:1,duration:.45,ease:'none'},.12)
   .to('.transition-caption',{autoAlpha:1,duration:.1,ease:'none'},.23)
   .to('.transition-caption',{autoAlpha:0,y:reduced ? 0 : -25,duration:.13,ease:'none'},.4)
   .to('.universe-copy',{autoAlpha:1,pointerEvents:'auto',duration:.18,ease:'none'},.59)
   .to('.universe-controls',{autoAlpha:1,pointerEvents:'auto',duration:.13,ease:'none'},.81)
   .to({},{duration:.06},.94);
+// Hold the mobile red longer, while preserving the original desktop timing.
+// One shared color keeps the lower fade and exposed band identical in both directions.
+const mobileHeroQuery=window.matchMedia('(max-width:760px)');
+const mixHeroEdgeColor=gsap.utils.interpolate('#1f020b','#0a1423');
+const updateHeroEdgeColor=()=>{
+  const mobile=mobileHeroQuery.matches;
+  const blend=gsap.utils.clamp(0,1,(timeline.progress()-(mobile?.22:.12))/(mobile?.36:.45));
+  select('.cinema').style.setProperty('--hero-edge-color',mixHeroEdgeColor(mobile?blend*blend:blend));
+};
 timeline.eventCallback('onUpdate',()=>{
+  updateHeroEdgeColor();
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
   universe.setProgress(timeline.progress());
   select('.cinema-progress>span').style.height = `${timeline.progress() * 100}%`;
   const fallback=document.querySelector<HTMLElement>('.starfield-fallback');if(fallback)fallback.style.opacity=String(Math.max(0,(timeline.progress()-.25)/.6));
 });
+mobileHeroQuery.addEventListener('change',updateHeroEdgeColor);
+updateHeroEdgeColor();
 universe.setCategory('blush');
 
 // Hash destinations inside a sticky scene resolve to meaningful timeline beats.
@@ -235,4 +246,4 @@ const finaleTrigger=ScrollTrigger.create({trigger:'.finale',start:'top bottom',e
 drawFinale();
 window.addEventListener('resize',drawFinale,{passive:true});
 window.addEventListener('load',()=>{ScrollTrigger.refresh();alignEmitter();if(location.hash)scrollToSection(location.hash);},{once:true});
-window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);});
+window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);});
