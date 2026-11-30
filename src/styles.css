@@ -118,3 +118,6 @@ footer .wordmark{width:170px;}
 @media(max-width:760px){
   .finale footer>p{font-size:clamp(.5625rem,2.8vw,.75rem);white-space:nowrap;}
 }
+
+/* Let the longer authorship credit fit narrow footer columns. */
+.finale footer>.credits-trigger{white-space:normal;max-width:100%;text-align:left;}
