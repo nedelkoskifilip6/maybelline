@@ -349,5 +349,28 @@
       "lifter-plump": "Opaque rounded core over the upright product, with a soft background-only outer rim; floor anchored bottom for wide cards.",
       "affinitone": "Native SVG contour from original warm pixels (R-B>4), largest four-connected component, enclosed holes filled and circular4px safety padding. One nonzero path of843 row runs, fully opaque core plus2px Gaussian outer rim. Bounds[55,279,878,1121] in the original933x1400 photo. Original raster pixels untouched."
     }
+  },
+  "providedFavicon": {
+    "date": "2026-11-30",
+    "source": "User attachment Photo1.jpg: white M on black background",
+    "sourceSHA256": "4ca61fdb75a90e9e9d672572c9cbc6b4a0ceec02d9b279da8aaaed3651ca3ac4",
+    "sourceDimensions": [
+      303,
+      240
+    ],
+    "files": [
+      "maybelline-m-favicon.svg",
+      "maybelline-m-icon-32.png",
+      "maybelline-m-icon-180.png",
+      "maybelline-m-favicon.ico"
+    ],
+    "method": "Native straight-line SVG reconstruction from the measured white contour, eliminating JPEG fringe/noise. Same M silhouette and proportions, white on solid black, centered on a303x303 square with10.5percent side padding/15.8percent vertical padding. No font substitution or AI redraw. PNG/ICO rasters rendered directly from the same vector geometry with CoreGraphics.",
+    "formats": {
+      "svg": "resolution-independent browser icon",
+      "png32": "32x32 browser fallback",
+      "png180": "180x180 Apple touch icon",
+      "ico": "16,32,48px PNG frames"
+    },
+    "scope": "Only favicon/touch-icon links and new icon assets. Existing page wordmarks, all model photographs, CSS and JavaScript unchanged. Earlier favicon files retained."
   }
 }
