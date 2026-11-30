@@ -21,7 +21,8 @@
       "hero-beauty-mobile-natural-hair.jpg",
       "hero-beauty-wide-natural-hair.jpg",
       "hero-beauty-mobile-natural-ear.jpg",
-      "hero-beauty-wide-natural-ear.jpg"
+      "hero-beauty-wide-natural-ear.jpg",
+      "finale-portrait-mobile.png"
     ],
     "promptsFile": "IMAGE-PROMPTS.txt"
   },
@@ -305,5 +306,16 @@
       "maybelline-logo.svg",
       "maybelline-favicon.svg"
     ]
+  },
+  "finaleMobileQualityUpdate": {
+    "date": "2026-11-30",
+    "file": "finale-portrait-mobile.png",
+    "method": "Exact copy of the retained original lossless PNG used to create finale-portrait.jpg at JPEG quality87; no generation, retouching, sharpening, resizing or color changes.",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sourceSHA256": "b157883d7f13950bd1202c6449fec0858b765a51db58d103a6f0cbec0e3a7ef9",
+    "scope": "Mobile finale only, through a picture source at max-width760px. Existing crop, object position, gradients, dust, desktop JPEG and all hero assets preserved."
   }
 }
