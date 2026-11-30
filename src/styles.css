@@ -144,3 +144,11 @@ footer .wordmark{width:170px;}
   -webkit-mask-position:center;mask-position:center;
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-mode:alpha;
 }
+
+/* Keep the mobile authorship on one line beside the existing back-to-top link. */
+@media(max-width:760px){
+  .finale footer>.credits-trigger{
+    grid-column:1/-1;white-space:nowrap;
+    font-size:clamp(.5625rem,2.8vw,.75rem);max-width:calc(100% - 5.25rem);
+  }
+}
