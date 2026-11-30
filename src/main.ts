@@ -1,4 +1,4 @@
-import './styles.css';
+import { waitForHeroAssets } from './hero-startup';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { BeautyUniverse } from './particles';
@@ -109,8 +109,6 @@ const fitHeroTaglines=()=>{
     heroTaglines.style.setProperty('--hero-boundaries-scale',String(leadWidth/labelWidth));
   }
 };
-fitHeroTaglines();
-void document.fonts.ready.then(fitHeroTaglines);
 
 // Enlarge the desktop title while keeping its action clear of the constellation panel.
 const universeTitle=select('.universe-copy h2');
@@ -144,8 +142,6 @@ const fitHeroEyebrow=()=>{
     heroEyebrow.style.setProperty('--hero-eyebrow-scale',String(leadWidth/supportWidth));
   }
 };
-fitHeroEyebrow();
-void document.fonts.ready.then(fitHeroEyebrow);
 
 const timeline = gsap.timeline({scrollTrigger:{trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:reduced ? true : .65}});
 // The visual plate is a disclosed concept still. This morph is procedural;
@@ -184,19 +180,21 @@ universe.setCategory('blush');
 
 // Hash destinations inside a sticky scene resolve to meaningful timeline beats.
 let focusTimer = 0;
-const scrollToSection = (hash: string) => {
+const scrollToSection = (hash: string, immediate = false, focusDestination = true) => {
+  const instant = reduced || immediate;
   const trigger = timeline.scrollTrigger;
   if ((hash === '#experience' || hash === '#constellations') && trigger) {
     const ratio = hash === '#experience' ? .79 : .97;
-    window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*ratio,behavior:reduced?'instant':'smooth'});
+    window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*ratio,behavior:instant?'instant':'smooth'});
   } else {
-    document.querySelector(hash)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});
+    document.querySelector(hash)?.scrollIntoView({behavior:instant?'instant':'smooth',block:'start'});
   }
   clearTimeout(focusTimer);
+  if(!focusDestination)return;
   focusTimer = window.setTimeout(()=>{
     const destination=document.querySelector<HTMLElement>(hash);
     if(destination){destination.setAttribute('tabindex','-1');destination.focus({preventScroll:true});}
-  },reduced?0:850);
+  },instant?0:850);
 };
 document.addEventListener('click',e=>{
   const anchor=(e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
@@ -315,5 +313,70 @@ const drawFinale=()=>{
 const finaleTrigger=ScrollTrigger.create({trigger:'.finale',start:'top bottom',end:'center center',onUpdate:self=>{finaleProgress=self.progress;if(!finaleFrame)finaleFrame=requestAnimationFrame(drawFinale);}});
 drawFinale();
 window.addEventListener('resize',drawFinale,{passive:true});
-window.addEventListener('load',()=>{ScrollTrigger.refresh();alignEmitter();if(location.hash)scrollToSection(location.hash);},{once:true});
+// Reveal the opening once, with final font metrics and a decoded photograph.
+const openingHash = location.hash;
+let openingHashApplied = false;
+let openingRevealed = false;
+const waitForInitialNavigation = () => {
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  const restored = navigation?.type==='reload' || navigation?.type==='back_forward';
+  if((!openingHash && !restored) || document.readyState==='complete')return Promise.resolve();
+  return new Promise<void>(resolve=>{
+    let settled = false;
+    const finish = () => {
+      if(settled)return;
+      settled = true;
+      window.clearTimeout(deadline);
+      window.removeEventListener('load',finish);
+      requestAnimationFrame(()=>resolve());
+    };
+    const deadline = window.setTimeout(finish,5000);
+    window.addEventListener('load',finish,{once:true});
+  });
+};
+const syncOpeningTimeline = () => {
+  ScrollTrigger.update();
+  const trigger = timeline.scrollTrigger;
+  trigger?.getTween()?.progress(1);
+  if(trigger) timeline.progress(trigger.progress);
+};
+const releaseOpening = () => {
+  openingRevealed = true;
+  document.documentElement.classList.remove('hero-pending');
+  window.clearTimeout((window as Window & {__maybellineOpeningTimer?:number}).__maybellineOpeningTimer);
+  if(openingHashApplied && location.hash===openingHash && !engineDisposed){
+    const destination=document.querySelector<HTMLElement>(openingHash);
+    if(destination){destination.setAttribute('tabindex','-1');destination.focus({preventScroll:true});}
+  }
+};
+const finishOpening = () => {
+  if(engineDisposed){releaseOpening();return;}
+  try {
+    fitHeroTaglines();
+    fitHeroEyebrow();
+    fitTransitionCaption();
+    fitUniverseHeading();
+    ScrollTrigger.refresh();
+    if(openingHash && location.hash===openingHash && document.documentElement.classList.contains('hero-pending')){
+      scrollToSection(openingHash,true,false);
+      openingHashApplied = true;
+    }
+    syncOpeningTimeline();
+    alignEmitter();
+  } finally {
+    requestAnimationFrame(releaseOpening);
+  }
+};
+const openingAssets = waitForHeroAssets(select<HTMLImageElement>('.hero-image'),document.fonts);
+void openingAssets.then(result=>{
+  if(result==='timeout')void document.fonts.ready.then(()=>{
+    if(!engineDisposed){fitHeroTaglines();fitHeroEyebrow();}
+  });
+});
+void Promise.all([openingAssets,waitForInitialNavigation()]).then(finishOpening,finishOpening);
+window.addEventListener('load',()=>{
+  ScrollTrigger.refresh();
+  if(openingRevealed) syncOpeningTimeline();
+  alignEmitter();
+},{once:true});
 window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);window.removeEventListener('resize',fitUniverseHeading);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);mobileHeroQuery.removeEventListener('change',fitHeroEyebrow);});

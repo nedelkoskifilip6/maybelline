@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    document.documentElement.classList.add('hero-pending');
+    window.__maybellineOpeningTimer = window.setTimeout(function () {
+      document.documentElement.classList.remove('hero-pending');
+    }, 6500);
+  </script>
+  <style>
+    html.hero-pending{background:#1f020b}
+    .hero-pending .site-header,.hero-pending .hero-copy,.hero-pending .hero-bottom,
+    .hero-pending #beauty-universe,.hero-pending .starfield-fallback,
+    .hero-pending .transition-caption,.hero-pending .universe-copy,.hero-pending .universe-controls{visibility:hidden!important}
+  </style>
   <meta name="theme-color" content="#26070e" />
   <meta name="description" content="One touch. Infinite possibilities. An independent, interactive beauty concept inspired by Maybelline New York." />
   <title>Maybelline — Beauty Beyond Reality</title>
@@ -29,7 +41,11 @@
   <link rel="preload" as="image" href="./media/hero-beauty.jpg" media="(min-width:761px)" />
   <link rel="preload" as="image" href="./media/hero-beauty-mobile.jpg" media="(max-width:760px)" />
   <link rel="preload" href="/fonts/barlow-condensed-600.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="/fonts/dm-sans-500.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="/fonts/dm-sans-600.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/src/styles.css" />
   <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
