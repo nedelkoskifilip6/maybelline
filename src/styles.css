@@ -113,3 +113,8 @@ footer .wordmark{width:170px;}
 }
 .product-item:hover .product-visual>img[src*="lifter-plump"],
 .product-item:hover .product-visual>img[src*="affinitone"]{transform:none;}
+
+/* Preserve the two explicit disclaimer lines on mobile. */
+@media(max-width:760px){
+  .finale footer>p{font-size:clamp(.5625rem,2.8vw,.75rem);white-space:nowrap;}
+}
