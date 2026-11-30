@@ -372,5 +372,18 @@
       "ico": "16,32,48px PNG frames"
     },
     "scope": "Only favicon/touch-icon links and new icon assets. Existing page wordmarks, all model photographs, CSS and JavaScript unchanged. Earlier favicon files retained."
+  },
+  "providedSharePreview": {
+    "date": "2026-11-30",
+    "source": "User-supplied desktop website screenshot",
+    "sourceSHA256": "6bf9251b7a197977b9177dad92ba83e3a3f0aeb422379cc2f418bff60534996f",
+    "file": "media/maybelline-link-share-2026-11-30.jpg",
+    "dimensions": [
+      2810,
+      1578
+    ],
+    "bytes": 846886,
+    "export": "Same full frame and original dimensions; JPEG quality95 web export. No cropping, retouching, generation or compositing. Original PNG retained locally.",
+    "use": "Open Graph and Twitter large-image sharing preview only, through an absolute public image URL. Not inserted into the page or used by the hero. All existing model photos and displayed page content unchanged."
   }
 }
