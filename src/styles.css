@@ -121,3 +121,26 @@ footer .wordmark{width:170px;}
 
 /* Let the longer authorship credit fit narrow footer columns. */
 .finale footer>.credits-trigger{white-space:normal;max-width:100%;text-align:left;}
+
+/* Extend each photographic backdrop while keeping the original product as the foreground. */
+.product-visual:has(>img[src*="lifter-plump"]){
+  background-image:url('/media/lifter-plump-background-extended.jpg');
+  --product-preserve-mask:url('/media/lifter-plump-product-mask.svg');
+}
+.product-visual:has(>img[src*="affinitone"]){
+  background-image:url('/media/affinitone-background-extended.jpg');
+  --product-preserve-mask:url('/media/affinitone-product-mask.svg');
+}
+.product-visual:has(>img[src*="lifter-plump"]),
+.product-visual:has(>img[src*="affinitone"]){
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.product-visual:has(>img[src*="lifter-plump"]){background-position:center bottom;}
+.product-visual>img[src*="lifter-plump"],
+.product-visual>img[src*="affinitone"]{
+  background:transparent;
+  -webkit-mask-image:var(--product-preserve-mask);mask-image:var(--product-preserve-mask);
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-mode:alpha;
+}
