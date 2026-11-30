@@ -152,3 +152,10 @@ footer .wordmark{width:170px;}
     font-size:clamp(.5625rem,2.8vw,.75rem);max-width:calc(100% - 5.25rem);
   }
 }
+
+/* Collapse the mobile finale eyebrow onto its existing last-line position. */
+@media(max-width:760px){
+  .finale-copy>.eyebrow{
+    max-width:none;white-space:nowrap;font-size:clamp(.6875rem,3.5vw,.75rem);
+  }
+}
