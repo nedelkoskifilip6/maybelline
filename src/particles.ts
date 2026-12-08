@@ -19,7 +19,6 @@ const vertexShader = /* glsl */ `
   attribute float aSize;
   attribute float aGroup;
   uniform float uProgress;
-  uniform float uMorphStart;
   uniform float uTime;
   uniform float uFlowTime;
   uniform float uAspect;
@@ -48,11 +47,9 @@ const vertexShader = /* glsl */ `
   }
 
   void main() {
-    // Touch scrolling has no introductory hold: the same grains begin their
-    // transformation on the first gesture, before the hero copy leaves.
-    float escape = smoothstep(.025 * uMorphStart, .43, uProgress);
-    float reveal = smoothstep(.15 * uMorphStart, .94, uProgress);
-    float material = smoothstep(.23 * uMorphStart, .72, uProgress);
+    float escape = smoothstep(.025, .43, uProgress);
+    float reveal = smoothstep(.15, .94, uProgress);
+    float material = smoothstep(.23, .72, uProgress);
     float originalHalfHeight = 3.5618;
     vec2 emitter = vec2((uOrigin.x * 2. - 1.) * uAspect, 1. - uOrigin.y * 2.) * originalHalfHeight;
     // Staggered lifetimes form a continuous shower from the lower bristle edge.
@@ -65,7 +62,7 @@ const vertexShader = /* glsl */ `
     dust.z += age * (aSeed - .5) * .25;
     float lifetime = smoothstep(.0, .06, age) * (1. - smoothstep(.66, 1., age));
     float stream = step(fract(aSeed * 39.73), uDustDensity);
-    float dustVisibility = mix(lifetime * stream, 1., smoothstep(.04 * uMorphStart, .43, uProgress));
+    float dustVisibility = mix(lifetime * stream, 1., smoothstep(.04, .43, uProgress));
 
     // Small powder arcs preserve the physical source before the camera retreats.
     float flight = escape * (1. - reveal);
@@ -163,8 +160,6 @@ export class BeautyUniverse {
   private readonly origin = new THREE.Vector2(.648, .570);
   private progress = 0;
   private dustScale = 1;
-  private viewportWidth = 0;
-  private viewportHeight = 0;
 
   constructor(canvas: HTMLCanvasElement, options: BeautyUniverseOptions = {}) {
     this.canvas = canvas;
@@ -245,7 +240,6 @@ export class BeautyUniverse {
       fragmentShader,
       uniforms: {
         uProgress: { value: 0 },
-        uMorphStart: { value: 1 },
         uTime: { value: 0 },
         uFlowTime: { value: 0 },
         uAspect: { value: 1 },
@@ -313,19 +307,11 @@ export class BeautyUniverse {
     const bounds = this.canvas.getBoundingClientRect();
     const width = Math.max(1, Math.round(bounds.width || window.innerWidth));
     const height = Math.max(1, Math.round(bounds.height || window.innerHeight));
-    // Safari's toolbar can emit resize events while the svh canvas is unchanged.
-    // Reassigning its drawing-buffer size would clear it during the gesture.
-    if(width!==this.viewportWidth || height!==this.viewportHeight){
-      this.viewportWidth=width;
-      this.viewportHeight=height;
-      this.renderer.setSize(width, height, false);
-      this.camera.aspect = width / height;
-      this.camera.updateProjectionMatrix();
-    }
+    this.renderer.setSize(width, height, false);
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
     if (this.material) {
       this.material.uniforms.uAspect.value = this.camera.aspect;
-      // Preserve desktop choreography; remove the opening hold on mobile only.
-      this.material.uniforms.uMorphStart.value = window.matchMedia('(max-width:760px)').matches ? 0 : 1;
       // Share the desktop density and scale horizontal spread to the visible brush.
       this.material.uniforms.uDustDensity.value = .24;
       this.material.uniforms.uDustAspect.value = this.camera.aspect * this.dustScale;

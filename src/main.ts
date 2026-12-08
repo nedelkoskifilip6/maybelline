@@ -49,33 +49,6 @@ window.setTimeout(()=>{
   }).catch(staticFallback);
 },100);
 const mm = gsap.matchMedia();
-let mobileScrollNormalizer: ReturnType<typeof ScrollTrigger.normalizeScroll>;
-// Apply the first finger movement to the document and the animation together,
-// rather than waiting for Safari's browser-bar scroll/resize to settle.
-mm.add('(max-width:760px) and (pointer:coarse)',()=>{
-  if(reduced)return;
-  const root=document.documentElement;
-  const previousScrollBehavior=root.style.scrollBehavior;
-  const scrollFunctions=[ScrollTrigger.getScrollFunc(window),ScrollTrigger.getScrollFunc(window,true)] as (ReturnType<typeof ScrollTrigger.getScrollFunc> & {smooth?:boolean})[];
-  const previousSmooth=scrollFunctions.map(scroll=>scroll.smooth);
-  const normalizer=ScrollTrigger.normalizeScroll({
-    type:'touch',
-    allowNestedScroll:true,
-    ignore:'dialog',
-    lockAxis:true,
-    momentum:.8,
-  });
-  mobileScrollNormalizer=normalizer;
-  if(document.querySelector('dialog[open]'))normalizer?.disable();
-  return ()=>{
-    if(ScrollTrigger.normalizeScroll()===normalizer)ScrollTrigger.normalizeScroll(false);
-    else normalizer?.kill();
-    if(mobileScrollNormalizer===normalizer)mobileScrollNormalizer=undefined;
-    root.style.scrollBehavior=previousScrollBehavior;
-    // normalizeScroll also caches this flag on both document scroll functions.
-    scrollFunctions.forEach((scroll,index)=>{scroll.smooth=previousSmooth[index];});
-  };
-});
 let category: Category = 'blush';
 let emitterX=.712,emitterY=.410;
 let emitterCenterX=.5,emitterCenterY=.5;
@@ -252,7 +225,6 @@ select('#constellation-link').addEventListener('click',()=>{
 
 // Native dialogs provide focus management, Escape support and background inertness.
 const openDialog=(dialog:HTMLDialogElement)=>{
-  mobileScrollNormalizer?.disable();
   dialog.showModal();
   document.documentElement.style.overflow='hidden';
 };
@@ -261,7 +233,6 @@ selectAll<HTMLDialogElement>('dialog').forEach(dialog=>{
   dialog.querySelector('.dialog-close')?.addEventListener('click',()=>closeDialog(dialog));
   dialog.addEventListener('close',()=>{
     document.documentElement.style.overflow='';
-    if(!document.querySelector('dialog[open]'))mobileScrollNormalizer?.enable();
   });
   dialog.addEventListener('click',e=>{if(e.target===dialog&&dialog!==select('.menu-dialog'))closeDialog(dialog);});
 });
