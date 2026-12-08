@@ -163,6 +163,8 @@ export class BeautyUniverse {
   private readonly origin = new THREE.Vector2(.648, .570);
   private progress = 0;
   private dustScale = 1;
+  private viewportWidth = 0;
+  private viewportHeight = 0;
 
   constructor(canvas: HTMLCanvasElement, options: BeautyUniverseOptions = {}) {
     this.canvas = canvas;
@@ -311,9 +313,15 @@ export class BeautyUniverse {
     const bounds = this.canvas.getBoundingClientRect();
     const width = Math.max(1, Math.round(bounds.width || window.innerWidth));
     const height = Math.max(1, Math.round(bounds.height || window.innerHeight));
-    this.renderer.setSize(width, height, false);
-    this.camera.aspect = width / height;
-    this.camera.updateProjectionMatrix();
+    // Safari's toolbar can emit resize events while the svh canvas is unchanged.
+    // Reassigning its drawing-buffer size would clear it during the gesture.
+    if(width!==this.viewportWidth || height!==this.viewportHeight){
+      this.viewportWidth=width;
+      this.viewportHeight=height;
+      this.renderer.setSize(width, height, false);
+      this.camera.aspect = width / height;
+      this.camera.updateProjectionMatrix();
+    }
     if (this.material) {
       this.material.uniforms.uAspect.value = this.camera.aspect;
       // Preserve desktop choreography; remove the opening hold on mobile only.
