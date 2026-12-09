@@ -150,12 +150,7 @@ const syncParticles=(progress:number)=>{
   const fallback=document.querySelector<HTMLElement>('.starfield-fallback');
   if(fallback)fallback.style.opacity=String(Math.max(0,(progress-.25)/.6));
 };
-const timeline = gsap.timeline({scrollTrigger:{
-  trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:reduced ? true : .65,
-  // Keep touch-driven particles on the actual scroll position, without a second
-  // smoothing delay while Safari changes the size of its own controls.
-  onUpdate:self=>{if(mobileHeroQuery.matches)syncParticles(self.progress);},
-}});
+const timeline = gsap.timeline({scrollTrigger:{trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:reduced ? true : .65}});
 // The visual plate is a disclosed concept still. This morph is procedural;
 // authentic footage tracking must be registered only after a film is supplied.
 timeline.to('.hero-copy', {autoAlpha:0,y:reduced ? 0 : -45,duration:.17,ease:'none'},.02)
@@ -181,7 +176,7 @@ const updateHeroEdgeColor=()=>{
   const color=mixHeroEdgeColor(mobile?blend*blend:blend);
   select('.cinema').style.setProperty('--hero-edge-color',color);
   if(mobile && pageRoot.classList.contains('hero-chrome')){
-    pageRoot.style.setProperty('--cinema-chrome-color',color);
+    if(pageRoot.style.getPropertyValue('--cinema-chrome-color')!==color)pageRoot.style.setProperty('--cinema-chrome-color',color);
     setThemeColor(color);
   }
 };
@@ -200,13 +195,17 @@ const syncHeroChrome=(trigger:ScrollTrigger)=>{
 };
 const heroChromeTrigger=ScrollTrigger.create({
   trigger:'.cinema',start:'top top',end:'bottom top',
-  onUpdate:syncHeroChrome,onRefresh:syncHeroChrome,
+  onUpdate:trigger=>{
+    const active=mobileHeroQuery.matches && trigger.scroll()<trigger.end;
+    if(pageRoot.classList.contains('hero-chrome')!==active)syncHeroChrome(trigger);
+  },
+  onRefresh:syncHeroChrome,
 });
 const refreshHeroChrome=()=>syncHeroChrome(heroChromeTrigger);
 timeline.eventCallback('onUpdate',()=>{
   updateHeroEdgeColor();
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
-  syncParticles(mobileHeroQuery.matches ? timeline.scrollTrigger?.progress ?? timeline.progress() : timeline.progress());
+  syncParticles(timeline.progress());
 });
 mobileHeroQuery.addEventListener('change',refreshHeroChrome);
 mobileHeroQuery.addEventListener('change',updateHeroEdgeColor);
@@ -215,16 +214,6 @@ mobileHeroQuery.addEventListener('change',fitHeroEyebrow);
 updateHeroEdgeColor();
 refreshHeroChrome();
 universe.setCategory('blush');
-
-// A toolbar resize is not a new scene: update native scroll state on the next
-// frame, preserving the existing stable svh/sticky geometry and photograph.
-let viewportScrollFrame=0;
-const syncViewportScroll=()=>{
-  if(!mobileHeroQuery.matches || viewportScrollFrame)return;
-  viewportScrollFrame=requestAnimationFrame(()=>{viewportScrollFrame=0;ScrollTrigger.update();});
-};
-window.visualViewport?.addEventListener('scroll',syncViewportScroll,{passive:true});
-window.visualViewport?.addEventListener('resize',syncViewportScroll,{passive:true});
 
 // Hash destinations inside a sticky scene resolve to meaningful timeline beats.
 let focusTimer = 0;
@@ -429,9 +418,6 @@ window.addEventListener('load',()=>{
 },{once:true});
 window.addEventListener('pagehide',event=>{
   if(event.persisted)return;
-  cancelAnimationFrame(viewportScrollFrame);
-  window.visualViewport?.removeEventListener('scroll',syncViewportScroll);
-  window.visualViewport?.removeEventListener('resize',syncViewportScroll);
   mobileHeroQuery.removeEventListener('change',refreshHeroChrome);
   heroChromeTrigger.kill();
   pageRoot.classList.remove('hero-chrome');
