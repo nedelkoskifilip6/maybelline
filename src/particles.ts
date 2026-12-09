@@ -160,6 +160,8 @@ export class BeautyUniverse {
   private readonly origin = new THREE.Vector2(.648, .570);
   private progress = 0;
   private dustScale = 1;
+  private viewportWidth = 0;
+  private viewportHeight = 0;
 
   constructor(canvas: HTMLCanvasElement, options: BeautyUniverseOptions = {}) {
     this.canvas = canvas;
@@ -307,9 +309,15 @@ export class BeautyUniverse {
     const bounds = this.canvas.getBoundingClientRect();
     const width = Math.max(1, Math.round(bounds.width || window.innerWidth));
     const height = Math.max(1, Math.round(bounds.height || window.innerHeight));
-    this.renderer.setSize(width, height, false);
-    this.camera.aspect = width / height;
-    this.camera.updateProjectionMatrix();
+    // Browser-toolbar resize events often leave the stable canvas unchanged.
+    // Avoid clearing its drawing buffer in the middle of the first gesture.
+    if(width!==this.viewportWidth || height!==this.viewportHeight){
+      this.renderer.setSize(width, height, false);
+      this.viewportWidth=width;
+      this.viewportHeight=height;
+      this.camera.aspect = width / height;
+      this.camera.updateProjectionMatrix();
+    }
     if (this.material) {
       this.material.uniforms.uAspect.value = this.camera.aspect;
       // Share the desktop density and scale horizontal spread to the visible brush.

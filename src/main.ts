@@ -143,7 +143,19 @@ const fitHeroEyebrow=()=>{
   }
 };
 
-const timeline = gsap.timeline({scrollTrigger:{trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:reduced ? true : .65}});
+const mobileHeroQuery=window.matchMedia('(max-width:760px)');
+const syncParticles=(progress:number)=>{
+  universe.setProgress(progress);
+  select('.cinema-progress>span').style.height=`${progress*100}%`;
+  const fallback=document.querySelector<HTMLElement>('.starfield-fallback');
+  if(fallback)fallback.style.opacity=String(Math.max(0,(progress-.25)/.6));
+};
+const timeline = gsap.timeline({scrollTrigger:{
+  trigger:'.cinema',start:'top top',end:'bottom bottom',scrub:reduced ? true : .65,
+  // Keep touch-driven particles on the actual scroll position, without a second
+  // smoothing delay while Safari changes the size of its own controls.
+  onUpdate:self=>{if(mobileHeroQuery.matches)syncParticles(self.progress);},
+}});
 // The visual plate is a disclosed concept still. This morph is procedural;
 // authentic footage tracking must be registered only after a film is supplied.
 timeline.to('.hero-copy', {autoAlpha:0,y:reduced ? 0 : -45,duration:.17,ease:'none'},.02)
@@ -158,25 +170,61 @@ timeline.to('.hero-copy', {autoAlpha:0,y:reduced ? 0 : -45,duration:.17,ease:'no
   .to({},{duration:.06},.94);
 // Hold the mobile red longer, while preserving the original desktop timing.
 // One shared color keeps the lower fade and exposed band identical in both directions.
-const mobileHeroQuery=window.matchMedia('(max-width:760px)');
 const mixHeroEdgeColor=gsap.utils.interpolate('#1f020b','#0a1423');
+const pageRoot=document.documentElement;
+const themeColor=select<HTMLMetaElement>('meta[name="theme-color"]');
+const originalThemeColor=themeColor.content;
+const setThemeColor=(color:string)=>{if(themeColor.content!==color)themeColor.content=color;};
 const updateHeroEdgeColor=()=>{
   const mobile=mobileHeroQuery.matches;
   const blend=gsap.utils.clamp(0,1,(timeline.progress()-(mobile?.27:.12))/(mobile?.36:.45));
-  select('.cinema').style.setProperty('--hero-edge-color',mixHeroEdgeColor(mobile?blend*blend:blend));
+  const color=mixHeroEdgeColor(mobile?blend*blend:blend);
+  select('.cinema').style.setProperty('--hero-edge-color',color);
+  if(mobile && pageRoot.classList.contains('hero-chrome')){
+    pageRoot.style.setProperty('--cinema-chrome-color',color);
+    setThemeColor(color);
+  }
 };
+const syncHeroChrome=(trigger:ScrollTrigger)=>{
+  // The cinema is the first section; keep its tint during top-edge overscroll.
+  const active=mobileHeroQuery.matches && trigger.scroll()<trigger.end;
+  pageRoot.classList.toggle('hero-chrome',active);
+  if(active){
+    const color=getComputedStyle(select('.cinema')).getPropertyValue('--hero-edge-color').trim() || '#1f020b';
+    pageRoot.style.setProperty('--cinema-chrome-color',color);
+    setThemeColor(color);
+  }else{
+    pageRoot.style.removeProperty('--cinema-chrome-color');
+    setThemeColor(originalThemeColor);
+  }
+};
+const heroChromeTrigger=ScrollTrigger.create({
+  trigger:'.cinema',start:'top top',end:'bottom top',
+  onUpdate:syncHeroChrome,onRefresh:syncHeroChrome,
+});
+const refreshHeroChrome=()=>syncHeroChrome(heroChromeTrigger);
 timeline.eventCallback('onUpdate',()=>{
   updateHeroEdgeColor();
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
-  universe.setProgress(timeline.progress());
-  select('.cinema-progress>span').style.height = `${timeline.progress() * 100}%`;
-  const fallback=document.querySelector<HTMLElement>('.starfield-fallback');if(fallback)fallback.style.opacity=String(Math.max(0,(timeline.progress()-.25)/.6));
+  syncParticles(mobileHeroQuery.matches ? timeline.scrollTrigger?.progress ?? timeline.progress() : timeline.progress());
 });
+mobileHeroQuery.addEventListener('change',refreshHeroChrome);
 mobileHeroQuery.addEventListener('change',updateHeroEdgeColor);
 mobileHeroQuery.addEventListener('change',fitHeroTaglines);
 mobileHeroQuery.addEventListener('change',fitHeroEyebrow);
 updateHeroEdgeColor();
+refreshHeroChrome();
 universe.setCategory('blush');
+
+// A toolbar resize is not a new scene: update native scroll state on the next
+// frame, preserving the existing stable svh/sticky geometry and photograph.
+let viewportScrollFrame=0;
+const syncViewportScroll=()=>{
+  if(!mobileHeroQuery.matches || viewportScrollFrame)return;
+  viewportScrollFrame=requestAnimationFrame(()=>{viewportScrollFrame=0;ScrollTrigger.update();});
+};
+window.visualViewport?.addEventListener('scroll',syncViewportScroll,{passive:true});
+window.visualViewport?.addEventListener('resize',syncViewportScroll,{passive:true});
 
 // Hash destinations inside a sticky scene resolve to meaningful timeline beats.
 let focusTimer = 0;
@@ -379,4 +427,15 @@ window.addEventListener('load',()=>{
   if(openingRevealed) syncOpeningTimeline();
   alignEmitter();
 },{once:true});
+window.addEventListener('pagehide',event=>{
+  if(event.persisted)return;
+  cancelAnimationFrame(viewportScrollFrame);
+  window.visualViewport?.removeEventListener('scroll',syncViewportScroll);
+  window.visualViewport?.removeEventListener('resize',syncViewportScroll);
+  mobileHeroQuery.removeEventListener('change',refreshHeroChrome);
+  heroChromeTrigger.kill();
+  pageRoot.classList.remove('hero-chrome');
+  pageRoot.style.removeProperty('--cinema-chrome-color');
+  setThemeColor(originalThemeColor);
+});
 window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);window.removeEventListener('resize',fitUniverseHeading);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);mobileHeroQuery.removeEventListener('change',fitHeroEyebrow);});

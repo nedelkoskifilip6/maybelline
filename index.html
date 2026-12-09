@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
     document.documentElement.classList.add('hero-pending');
+    if (window.matchMedia('(max-width:760px)').matches &&
+        (!location.hash || ['#discover', '#experience', '#constellations'].includes(location.hash))) {
+      document.documentElement.classList.add('hero-chrome');
+    }
     window.__maybellineOpeningTimer = window.setTimeout(function () {
       document.documentElement.classList.remove('hero-pending');
     }, 6500);

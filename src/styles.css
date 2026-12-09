@@ -37,6 +37,13 @@
 
 /* Fade with the portrait during the scroll transition. */
 .cinema-stage{--hero-fade-opacity:1;}
+/* Safari extends the page canvas into its browser insets. */
+@media(max-width:760px){
+  html.hero-chrome,html.hero-chrome body{
+    background-color:var(--cinema-chrome-color,#1f020b);
+    overscroll-behavior-y:none;
+  }
+}
 /* Mobile: begin the burgundy fade above the one-line hero support copy. */
 @media(max-width:760px){
   /* Clip the transformed portrait locally, including on sticky Safari layers. */
