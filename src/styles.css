@@ -39,10 +39,16 @@
 .cinema-stage{--hero-fade-opacity:1;}
 /* Safari extends the page canvas into its browser insets. */
 @media(max-width:760px){
-  html.hero-chrome,html.hero-chrome body{
+  html,body{transition:background-color .25s ease;}
+  html.hero-chrome,html.hero-chrome body,
+  html.menu-chrome,html.menu-chrome body{
     background-color:var(--cinema-chrome-color,#1f020b);
+  }
+  html.hero-chrome,html.hero-chrome body{
     overscroll-behavior-y:none;
   }
+  /* Keep transparent content sections on their original light canvas. */
+  main{background-color:var(--white);}
 }
 /* Mobile: begin the burgundy fade above the one-line hero support copy. */
 @media(max-width:760px){

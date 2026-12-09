@@ -170,24 +170,32 @@ const pageRoot=document.documentElement;
 const themeColor=select<HTMLMetaElement>('meta[name="theme-color"]');
 const originalThemeColor=themeColor.content;
 const setThemeColor=(color:string)=>{if(themeColor.content!==color)themeColor.content=color;};
+// Solid equivalent of the translucent navigation over the site's light canvas.
+const menuChromeColor='#242326';
+const setChromeColor=(color:string)=>{
+  if(pageRoot.style.getPropertyValue('--cinema-chrome-color')!==color)pageRoot.style.setProperty('--cinema-chrome-color',color);
+  setThemeColor(color);
+};
 const updateHeroEdgeColor=()=>{
   const mobile=mobileHeroQuery.matches;
   const blend=gsap.utils.clamp(0,1,(timeline.progress()-(mobile?.27:.12))/(mobile?.36:.45));
   const color=mixHeroEdgeColor(mobile?blend*blend:blend);
   select('.cinema').style.setProperty('--hero-edge-color',color);
-  if(mobile && pageRoot.classList.contains('hero-chrome')){
-    if(pageRoot.style.getPropertyValue('--cinema-chrome-color')!==color)pageRoot.style.setProperty('--cinema-chrome-color',color);
-    setThemeColor(color);
+  if(mobile && pageRoot.classList.contains('hero-chrome') && !pageRoot.classList.contains('menu-chrome')){
+    setChromeColor(color);
   }
 };
 const syncHeroChrome=(trigger:ScrollTrigger)=>{
   // The cinema is the first section; keep its tint during top-edge overscroll.
   const active=mobileHeroQuery.matches && trigger.scroll()<trigger.end;
+  const menuActive=mobileHeroQuery.matches && header.classList.contains('is-scrolled');
   pageRoot.classList.toggle('hero-chrome',active);
-  if(active){
+  pageRoot.classList.toggle('menu-chrome',menuActive);
+  if(menuActive){
+    setChromeColor(menuChromeColor);
+  }else if(active){
     const color=getComputedStyle(select('.cinema')).getPropertyValue('--hero-edge-color').trim() || '#1f020b';
-    pageRoot.style.setProperty('--cinema-chrome-color',color);
-    setThemeColor(color);
+    setChromeColor(color);
   }else{
     pageRoot.style.removeProperty('--cinema-chrome-color');
     setThemeColor(originalThemeColor);
@@ -202,6 +210,10 @@ const heroChromeTrigger=ScrollTrigger.create({
   onRefresh:syncHeroChrome,
 });
 const refreshHeroChrome=()=>syncHeroChrome(heroChromeTrigger);
+// The header already decides when its dark background appears; mirror that
+// state for the browser inset without adding work to the particle animation.
+const headerChromeObserver=new MutationObserver(refreshHeroChrome);
+headerChromeObserver.observe(header,{attributes:true,attributeFilter:['class']});
 timeline.eventCallback('onUpdate',()=>{
   updateHeroEdgeColor();
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
@@ -419,8 +431,9 @@ window.addEventListener('load',()=>{
 window.addEventListener('pagehide',event=>{
   if(event.persisted)return;
   mobileHeroQuery.removeEventListener('change',refreshHeroChrome);
+  headerChromeObserver.disconnect();
   heroChromeTrigger.kill();
-  pageRoot.classList.remove('hero-chrome');
+  pageRoot.classList.remove('hero-chrome','menu-chrome');
   pageRoot.style.removeProperty('--cinema-chrome-color');
   setThemeColor(originalThemeColor);
 });
