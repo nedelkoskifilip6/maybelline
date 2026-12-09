@@ -35,6 +35,21 @@
   .hero-action{gap:clamp(16px,5vw,28px);}
 }
 
+/* An empty text clip supplies Safari's system-bar tint without painting a strip. */
+#safari-status-tint{display:none;}
+@supports (-webkit-background-clip:text){
+  @media(max-width:760px){
+    html.hero-chrome #safari-status-tint,html.menu-chrome #safari-status-tint{
+      display:block;position:fixed;top:0;left:0;right:0;height:11px;
+      z-index:2147483647;border:0;padding:0;margin:0;outline:0;box-shadow:none;
+      background-color:var(--cinema-chrome-color,#1f020b);
+      -webkit-background-clip:text;background-clip:text;
+      color:transparent;pointer-events:none;user-select:none;
+      transition:background-color .25s ease;
+    }
+  }
+}
+
 /* Fade with the portrait during the scroll transition. */
 .cinema-stage{--hero-fade-opacity:1;}
 /* Safari extends the page canvas into its browser insets. */

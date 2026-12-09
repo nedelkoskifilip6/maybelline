@@ -53,6 +53,7 @@
   <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
+  <div id="safari-status-tint" aria-hidden="true"></div>
   <a class="skip-link" href="#makeup">Skip to makeup</a>
   <header class="site-header" id="site-header">
     <a class="wordmark" href="#discover" aria-label="Maybelline New York, back to the beginning"><img class="brand-logo" src="./media/maybelline-logo-clean.svg" alt="" width="773" height="129" decoding="async" /></a>
@@ -117,5 +118,40 @@
   <dialog class="menu-dialog" aria-labelledby="menu-title"><div class="dialog-bar"><span class="wordmark"><img class="brand-logo" src="./media/maybelline-logo-clean.svg" alt="Maybelline New York" width="773" height="129" decoding="async" /></span><button class="dialog-close" type="button" aria-label="Close menu">Close <span>×</span></button></div><p class="eyebrow" id="menu-title">A world of possibility</p><nav aria-label="Expanded navigation"><a href="#experience">Discover Maybelline</a><a href="#eye-experience">The Experience</a><a href="#makeup">The Art of Blush</a><a href="#shade-experience">Find Your Shade</a><a href="#collections">The Makeup Edit</a></nav><p class="menu-disclaimer">An independent beauty portfolio concept.</p></dialog>
   <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title"><button type="button" class="dialog-close" aria-label="Close information">Close <span>×</span></button><div id="info-content"></div></dialog>
   <dialog class="gallery-dialog" aria-label="Beauty editorial photograph"><button type="button" class="dialog-close" aria-label="Close photograph">Close <span>×</span></button><img src="" alt="" /><p></p></dialog>
+  <script>
+    (() => {
+      const tint = document.getElementById('safari-status-tint');
+      let firstFrame = 0, secondFrame = 0;
+      const refreshTint = () => {
+        cancelAnimationFrame(firstFrame);
+        cancelAnimationFrame(secondFrame);
+        if (getComputedStyle(tint).display === 'none') return;
+        // A paintless, fixed-size change asks Safari to refresh its cached edge.
+        tint.style.height = '12px';
+        firstFrame = requestAnimationFrame(() => {
+          firstFrame = 0;
+          secondFrame = requestAnimationFrame(() => {
+            secondFrame = 0;
+            tint.style.removeProperty('height');
+          });
+        });
+      };
+      const tintObserver = new MutationObserver(refreshTint);
+      tintObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      document.querySelectorAll('dialog').forEach(dialog => {
+        tintObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+      });
+      tint.addEventListener('transitionend', refreshTint);
+      window.addEventListener('pageshow', refreshTint);
+      window.addEventListener('orientationchange', refreshTint);
+      window.addEventListener('pagehide', event => {
+        cancelAnimationFrame(firstFrame);
+        cancelAnimationFrame(secondFrame);
+        tint.style.removeProperty('height');
+        if (!event.persisted) tintObserver.disconnect();
+      });
+      refreshTint();
+    })();
+  </script>
 </body>
 </html>
