@@ -6,6 +6,13 @@ import { shades, products, constellations } from './content';
 import type { Category, Product } from './content';
 
 gsap.registerPlugin(ScrollTrigger);
+const stableGoogleViewport = document.documentElement.classList.contains('stable-google-viewport');
+const viewportResizeEvent = stableGoogleViewport ? 'stableviewportchange' : 'resize';
+const refreshStableViewport = () => ScrollTrigger.refresh();
+if (stableGoogleViewport) {
+  ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' });
+  window.addEventListener('stableviewportchange', refreshStableViewport);
+}
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).get('motion')==='reduce';
 document.body.classList.toggle('reduced-motion', reduced);
 const select = <T extends Element = HTMLElement>(query: string) => document.querySelector<T>(query)!;
@@ -78,7 +85,7 @@ const alignEmitter = () => {
 };
 alignEmitter();
 select<HTMLImageElement>('.hero-image').addEventListener('load',alignEmitter);
-window.addEventListener('resize', alignEmitter, {passive:true});
+window.addEventListener(viewportResizeEvent, alignEmitter, {passive:true});
 select('.cinema-stage').addEventListener('pointermove', (event) => {
   const e = event as PointerEvent;
   universe.setPointer((e.clientX / innerWidth - .5) * 2, (.5 - e.clientY / innerHeight) * 2);
@@ -127,7 +134,7 @@ const fitUniverseHeading=()=>{
 };
 fitUniverseHeading();
 void document.fonts.ready.then(fitUniverseHeading);
-window.addEventListener('resize',fitUniverseHeading,{passive:true});
+window.addEventListener(viewportResizeEvent,fitUniverseHeading,{passive:true});
 
 // Keep the two mobile attitude lines equally wide without stretching the words.
 const heroEyebrow=select('.hero-eyebrow');
@@ -361,7 +368,7 @@ const drawFinale=()=>{
 };
 const finaleTrigger=ScrollTrigger.create({trigger:'.finale',start:'top bottom',end:'center center',onUpdate:self=>{finaleProgress=self.progress;if(!finaleFrame)finaleFrame=requestAnimationFrame(drawFinale);}});
 drawFinale();
-window.addEventListener('resize',drawFinale,{passive:true});
+window.addEventListener(viewportResizeEvent,drawFinale,{passive:true});
 // Reveal the opening once, with final font metrics and a decoded photograph.
 const openingHash = location.hash;
 let openingHashApplied = false;
@@ -437,4 +444,4 @@ window.addEventListener('pagehide',event=>{
   pageRoot.style.removeProperty('--cinema-chrome-color');
   setThemeColor(originalThemeColor);
 });
-window.addEventListener('pagehide',event=>{if(event.persisted)return;universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener('resize',alignEmitter);window.removeEventListener('resize',drawFinale);window.removeEventListener('resize',fitUniverseHeading);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);mobileHeroQuery.removeEventListener('change',fitHeroEyebrow);});
+window.addEventListener('pagehide',event=>{if(event.persisted)return;window.removeEventListener('stableviewportchange',refreshStableViewport);universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener(viewportResizeEvent,alignEmitter);window.removeEventListener(viewportResizeEvent,drawFinale);window.removeEventListener(viewportResizeEvent,fitUniverseHeading);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);mobileHeroQuery.removeEventListener('change',fitHeroEyebrow);});
