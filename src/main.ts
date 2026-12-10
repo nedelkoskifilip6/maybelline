@@ -7,6 +7,8 @@ import type { Category, Product } from './content';
 
 gsap.registerPlugin(ScrollTrigger);
 const stableGoogleViewport = document.documentElement.classList.contains('stable-google-viewport');
+const googleScrollSurface = stableGoogleViewport && document.documentElement.classList.contains('google-contained-scroll') ? document.getElementById('google-scroll-surface') : null;
+if (googleScrollSurface) ScrollTrigger.defaults({ scroller: googleScrollSurface, pinType: 'fixed' });
 const viewportResizeEvent = stableGoogleViewport ? 'stableviewportchange' : 'resize';
 const refreshStableViewport = () => ScrollTrigger.refresh();
 if (stableGoogleViewport) {
@@ -241,7 +243,7 @@ const scrollToSection = (hash: string, immediate = false, focusDestination = tru
   const trigger = timeline.scrollTrigger;
   if ((hash === '#experience' || hash === '#constellations') && trigger) {
     const ratio = hash === '#experience' ? .79 : .97;
-    window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*ratio,behavior:instant?'instant':'smooth'});
+    (googleScrollSurface ?? window).scrollTo({top:trigger.start+(trigger.end-trigger.start)*ratio,behavior:instant?'instant':'smooth'});
   } else {
     document.querySelector(hash)?.scrollIntoView({behavior:instant?'instant':'smooth',block:'start'});
   }

@@ -51,6 +51,39 @@
 })();
   </script>
   <!-- stable-google-viewport:end -->
+  <style id="google-scroll-critical">
+/* Lock the root only after the Google / Chrome iOS scrollport is installed. */
+html.stable-google-viewport.google-contained-scroll,
+html.stable-google-viewport.google-contained-scroll body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Carry each site's existing anchor offsets and motion preference to the scrollport. */
+html.stable-google-viewport.google-contained-scroll body,
+html.stable-google-viewport.google-contained-scroll #google-scroll-surface {
+  scroll-behavior: inherit;
+  scroll-padding-top: inherit;
+}
+
+html.stable-google-viewport.google-contained-scroll #google-scroll-surface {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--stable-viewport-height, 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Native dialogs remain direct body children; preserve the scroll position. */
+html.stable-google-viewport.google-contained-scroll body:has(dialog[open]) > #google-scroll-surface,
+html.stable-google-viewport.google-contained-scroll body.dialog-open > #google-scroll-surface {
+  overflow-y: hidden;
+}
+  </style>
   <script>
     document.documentElement.classList.add('hero-pending');
     if (window.matchMedia('(max-width:760px)').matches &&
@@ -200,6 +233,25 @@
       });
       refreshTint();
     })();
+  </script>
+  <script id="google-scroll-installer">
+(() => {
+  const root = document.documentElement;
+  const body = document.body;
+  const surfaceId = 'google-scroll-surface';
+  if (!root.classList.contains('stable-google-viewport') || !body || document.getElementById(surfaceId)) return;
+
+  // Keep global navigation, dialogs and scripts outside the native scrollport.
+  const content = Array.from(body.children).filter(element => element.tagName === 'MAIN' || element.tagName === 'FOOTER');
+  if (!content.length) return;
+
+  const surface = document.createElement('div');
+  surface.id = surfaceId;
+  surface.tabIndex = -1;
+  body.insertBefore(surface, content[0]);
+  content.forEach(element => surface.appendChild(element));
+  root.classList.add('google-contained-scroll');
+})();
   </script>
 </body>
 </html>
