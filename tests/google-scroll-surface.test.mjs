@@ -103,11 +103,11 @@ test('installation is idempotent without replacing the scrollport or content', (
   assert.ok(f.root.classList.contains('google-contained-scroll'));
 });
 
-test('Safari and other unguarded browsers retain their entire original DOM', () => {
+test('desktop and other unguarded browsers retain their entire original DOM', () => {
   const f = fixture({ google: false });
   const main = f.body.appendChild(new Element('main'));
   const footer = f.body.appendChild(new Element('footer'));
-  f.document.getElementById = () => assert.fail('Non-Google browsers must return before DOM lookup');
+  f.document.getElementById = () => assert.fail('Unguarded browsers must return before DOM lookup');
   f.install();
   assert.deepEqual(f.body.children, [main, footer]);
   assert.equal(f.created(), 0);
@@ -173,8 +173,10 @@ test('wrapping failure never enables root locking', () => {
 
 test('critical CSS scopes root locking to completed Google installation and preserves native anchor settings', () => {
   assert.match(criticalCss, /html\.stable-google-viewport\.google-contained-scroll,\s*html\.stable-google-viewport\.google-contained-scroll body\s*\{[^}]*overflow:\s*hidden/s);
+  assert.match(criticalCss, /html\.stable-google-viewport\.google-contained-scroll body\s*\{[^}]*position:\s*fixed;[^}]*inset:\s*0;[^}]*width:\s*100%;[^}]*overscroll-behavior-y:\s*none/s);
   assert.match(criticalCss, /html\.stable-google-viewport\.google-contained-scroll body,\s*html\.stable-google-viewport\.google-contained-scroll #google-scroll-surface\s*\{\s*scroll-behavior:\s*inherit;\s*scroll-padding-top:\s*inherit;/);
-  assert.match(criticalCss, /#google-scroll-surface\s*\{[^}]*position:\s*fixed;[^}]*height:\s*var\(--stable-viewport-height,\s*100%\);[^}]*overflow-y:\s*auto;[^}]*overscroll-behavior:\s*contain/s);
+  assert.match(criticalCss, /#google-scroll-surface\s*\{[^}]*position:\s*absolute;[^}]*height:\s*var\(--stable-viewport-height,\s*100%\);[^}]*overflow-y:\s*auto;[^}]*overscroll-behavior:\s*contain/s);
+  assert.match(criticalCss, /#google-scroll-surface\s*\{[^}]*overscroll-behavior-y:\s*none/s);
   assert.match(criticalCss, /body:has\(dialog\[open\]\)\s*>\s*#google-scroll-surface,\s*html\.stable-google-viewport\.google-contained-scroll body\.dialog-open\s*>\s*#google-scroll-surface\s*\{\s*overflow-y:\s*hidden;/);
   assert.doesNotMatch(criticalCss, /transform|contain:\s*paint|touch-action/);
 });

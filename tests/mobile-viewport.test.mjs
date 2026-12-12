@@ -7,6 +7,8 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const script = html.split('<!-- stable-google-viewport:start -->')[1].split('<!-- stable-google-viewport:end -->')[0].match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15';
 const mobileBrowsers = [
+  `${iphone} Version/18.1 Mobile/15E148 Safari/604.1`,
+  'Mozilla/5.0 (iPad; CPU OS 18_1) Version/18.1 Mobile/15E148 Safari/604.1',
   `${iphone} GSA/345.0 Mobile/15E148 Safari/604.1`,
   `${iphone} CriOS/131.0 Mobile/15E148 Safari/604.1`,
   `${iphone} FxiOS/133.0 Mobile/15E148 Safari/605.1.15`,
@@ -64,10 +66,8 @@ function browser(ua = `${iphone} GSA/345.0 Mobile/15E148 Safari/604.1`, settings
   return { window, properties, classes, writes, dispatched, probes, events, timers, fire, tick, geometry: (small, large) => { smallHeight = small; largeHeight = large; } };
 }
 
-test('Safari and desktop browsers retain their original viewport behavior', () => {
+test('desktop browsers retain their original viewport behavior', () => {
   for (const ua of [
-    `${iphone} Version/18.1 Mobile/15E148 Safari/604.1`,
-    'Mozilla/5.0 (iPad; CPU OS 18_1) Version/18.1 Mobile/15E148 Safari/604.1',
     'Mozilla/5.0 (Windows NT 10.0) Chrome/131.0 Safari/537.36',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) CriOS/131.0 Safari/605.1.15',
     'Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0',
@@ -98,11 +98,11 @@ test('a mobile client hint activates the stable viewport without a mobile UA tok
   assert.equal(page.properties.get('--stable-viewport-height'), '740px');
 });
 
-test('iPad desktop-mode Safari preserves its existing behavior', () => {
+test('iPad desktop-mode Safari uses the same stable viewport as other mobile browsers', () => {
   const page = browser('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) Version/18.1 Safari/605.1.15');
-  assert.equal(page.writes.length, 0);
-  assert.equal(page.classes.size, 0);
-  assert.equal(page.events.size, 0);
+  assert.equal(page.writes.length, 3);
+  assert.ok(page.classes.has('stable-google-viewport'));
+  assert.equal(page.properties.get('--stable-viewport-height'), '740px');
 });
 
 test('address bars and keyboard height-only changes never write or dispatch', () => {
