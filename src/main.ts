@@ -142,6 +142,7 @@ window.addEventListener(viewportResizeEvent,fitUniverseHeading,{passive:true});
 const heroEyebrow=select('.hero-eyebrow');
 const [eyebrowLead,eyebrowSupport]=selectAll<HTMLElement>('.hero-eyebrow-line');
 const fitHeroEyebrow=()=>{
+  if(!heroEyebrow || !eyebrowLead || !eyebrowSupport)return;
   heroEyebrow.style.removeProperty('--hero-eyebrow-scale');
   if(!window.matchMedia('(max-width:760px)').matches)return;
   heroEyebrow.style.setProperty('--hero-eyebrow-scale','1');
