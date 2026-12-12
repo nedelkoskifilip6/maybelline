@@ -8,7 +8,9 @@
 (() => {
   const ua = navigator.userAgent || '';
   const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  if (!ios || !/GSA\/|CriOS\//i.test(ua)) return;
+  const mobile = ios || /Android|Mobile|IEMobile|Windows Phone|Silk\/|Kindle/i.test(ua) || navigator.userAgentData?.mobile === true;
+  const safari = ios && /Version\/[\d.]+.*Safari\//i.test(ua) && !/GSA\/|CriOS\/|FxiOS\/|EdgiOS\/|OPiOS\/|OPT\/|DuckDuckGo|Ddg\/|YaBrowser\/|YxiOS\/|Brave\/|Focus\/|AlohaBrowser|FBAN|FBAV|Instagram|Line\//i.test(ua);
+  if (!mobile || safari) return;
 
   const root = document.documentElement;
   let width = window.innerWidth;
@@ -52,7 +54,7 @@
   </script>
   <!-- stable-google-viewport:end -->
   <style id="google-scroll-critical">
-/* Lock the root only after the Google / Chrome iOS scrollport is installed. */
+/* Lock the root only after the mobile browser scrollport is installed. */
 html.stable-google-viewport.google-contained-scroll,
 html.stable-google-viewport.google-contained-scroll body {
   height: 100%;

@@ -6,6 +6,20 @@ import { readFileSync } from 'node:fs';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const script = html.split('<!-- stable-google-viewport:start -->')[1].split('<!-- stable-google-viewport:end -->')[0].match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15';
+const mobileBrowsers = [
+  `${iphone} GSA/345.0 Mobile/15E148 Safari/604.1`,
+  `${iphone} CriOS/131.0 Mobile/15E148 Safari/604.1`,
+  `${iphone} FxiOS/133.0 Mobile/15E148 Safari/605.1.15`,
+  `${iphone} EdgiOS/131.0 Mobile/15E148 Safari/605.1.15`,
+  `${iphone} Version/18.1 Mobile/15E148 Safari/604.1 DuckDuckGo/7`,
+  'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36',
+  'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 SamsungBrowser/27.0 Chrome/125.0 Mobile Safari/537.36',
+  'Mozilla/5.0 (Android 15; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0',
+  'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 EdgA/131.0',
+  'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 OPR/86.0',
+  'Mozilla/5.0 (Linux; Android 15; wv) AppleWebKit/537.36 Version/4.0 Chrome/131.0 Mobile Safari/537.36',
+  'Mozilla/5.0 (Linux; Android 15; Tablet) AppleWebKit/537.36 Chrome/131.0 Safari/537.36',
+];
 
 function browser(ua = `${iphone} GSA/345.0 Mobile/15E148 Safari/604.1`, settings = {}) {
   const events = new Map(), timers = new Map(), properties = new Map(), classes = new Set();
@@ -41,7 +55,7 @@ function browser(ua = `${iphone} GSA/345.0 Mobile/15E148 Safari/604.1`, settings
     requestAnimationFrame: () => { throw new Error('The viewport helper must not start a rendering loop.'); },
   };
   class Event { constructor(type) { this.type = type; } }
-  vm.runInNewContext(script, { document, window, navigator: { userAgent: ua, maxTouchPoints: settings.touchPoints ?? 5 }, Event });
+  vm.runInNewContext(script, { document, window, navigator: { userAgent: ua, maxTouchPoints: settings.touchPoints ?? 5, userAgentData: settings.userAgentData }, Event });
   const fire = name => (events.get(name) || []).forEach(callback => callback({ type: name }));
   const tick = elapsed => {
     time += elapsed;
@@ -50,12 +64,13 @@ function browser(ua = `${iphone} GSA/345.0 Mobile/15E148 Safari/604.1`, settings
   return { window, properties, classes, writes, dispatched, probes, events, timers, fire, tick, geometry: (small, large) => { smallHeight = small; largeHeight = large; } };
 }
 
-test('Safari and non-iOS Google browsers receive no classes, styles, probes or listeners', () => {
+test('Safari and desktop browsers retain their original viewport behavior', () => {
   for (const ua of [
     `${iphone} Version/18.1 Mobile/15E148 Safari/604.1`,
-    'Mozilla/5.0 (Linux; Android 15) Chrome/131.0 GSA/345.0 Mobile Safari/537.36',
+    'Mozilla/5.0 (iPad; CPU OS 18_1) Version/18.1 Mobile/15E148 Safari/604.1',
     'Mozilla/5.0 (Windows NT 10.0) Chrome/131.0 Safari/537.36',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) CriOS/131.0 Safari/605.1.15',
+    'Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0',
   ]) {
     const page = browser(ua, { touchPoints: 0 });
     assert.equal(page.writes.length, 0, ua);
@@ -65,8 +80,8 @@ test('Safari and non-iOS Google browsers receive no classes, styles, probes or l
   }
 });
 
-test('GSA and CriOS on iOS synchronously capture all three viewport dimensions', () => {
-  for (const ua of [`${iphone} GSA/345.0`, `${iphone} CriOS/131.0`, 'Mozilla/5.0 (iPad; CPU OS 18_1) CriOS/131.0', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) GSA/345.0']) {
+test('mobile browsers synchronously capture all three viewport dimensions', () => {
+  for (const ua of [...mobileBrowsers, 'Mozilla/5.0 (iPad; CPU OS 18_1) CriOS/131.0', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) GSA/345.0']) {
     const page = browser(ua);
     assert.equal(page.properties.get('--stable-svh'), '7.4px');
     assert.equal(page.properties.get('--stable-vh'), '8.44px');
@@ -77,8 +92,22 @@ test('GSA and CriOS on iOS synchronously capture all three viewport dimensions',
   }
 });
 
+test('a mobile client hint activates the stable viewport without a mobile UA token', () => {
+  const page = browser('Mozilla/5.0 Chrome/131.0 Safari/537.36', { touchPoints: 0, userAgentData: { mobile: true } });
+  assert.ok(page.classes.has('stable-google-viewport'));
+  assert.equal(page.properties.get('--stable-viewport-height'), '740px');
+});
+
+test('iPad desktop-mode Safari preserves its existing behavior', () => {
+  const page = browser('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) Version/18.1 Safari/605.1.15');
+  assert.equal(page.writes.length, 0);
+  assert.equal(page.classes.size, 0);
+  assert.equal(page.events.size, 0);
+});
+
 test('address bars and keyboard height-only changes never write or dispatch', () => {
-  const page = browser();
+ for (const ua of mobileBrowsers) {
+  const page = browser(ua);
   for (const height of [800, 844, 440, 740]) {
     page.window.innerHeight = height;
     page.geometry(height, height);
@@ -88,6 +117,7 @@ test('address bars and keyboard height-only changes never write or dispatch', ()
   assert.equal(page.properties.get('--stable-svh'), '7.4px');
   assert.equal(page.properties.get('--stable-viewport-height'), '740px');
   assert.deepEqual(page.dispatched, []);
+ }
 });
 
 test('a real width change is debounced and captures updated geometry exactly once', () => {
