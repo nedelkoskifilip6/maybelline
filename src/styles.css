@@ -87,6 +87,14 @@
   .hero-action .hero-mobile-boundaries{display:block;position:absolute;top:calc(100% + 4px);left:0;width:max-content;white-space:nowrap;font-size:calc(.75rem * var(--hero-boundaries-scale,.85));font-weight:500;line-height:1.4;letter-spacing:.08em;word-spacing:normal;}
 }
 
+/* Place the desktop campaign label beneath the support line without moving its arrow. */
+@media(min-width:761px){
+  .hero-taglines{position:relative;}
+  .hero-tagline{display:block;width:max-content;}
+  .hero-action .hero-mobile-boundaries{display:block;position:absolute;top:calc(100% + 4px);left:0;width:max-content;white-space:nowrap;font-size:.75rem;font-weight:500;line-height:1.5;letter-spacing:.08em;word-spacing:normal;}
+  .hero-bottom>p{visibility:hidden;}
+}
+
 /* Keep the desktop universe action clear of the constellation panel on short screens. */
 @media(min-width:761px) and (max-height:850px){
   .universe-copy{inset:clamp(100px,calc(16 * var(--stable-svh,1svh)),180px) 0 auto;}
