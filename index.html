@@ -51,6 +51,30 @@
   window.addEventListener('pageshow', resize, { passive: true });
 })();
   </script>
+<!-- desktop-viewport-fill:start -->
+<script>
+(() => {
+  const root = document.documentElement;
+  if (root.classList.contains('stable-google-viewport')) return;
+
+  // Desktop heroes fill the visible window, including after a Safari resize.
+  const capture = () => {
+    const height = window.innerHeight || root.clientHeight;
+    if (height > 0) root.style.setProperty('--desktop-viewport-height', `${height}px`);
+  };
+  capture();
+  window.addEventListener('resize', capture, { passive: true });
+  window.addEventListener('pageshow', capture, { passive: true });
+})();
+</script>
+<style>
+html:not(.stable-google-viewport) .cinema-stage {
+  height: var(--desktop-viewport-height, 100vh);
+  min-height: 0;
+  max-height: none;
+}
+</style>
+<!-- desktop-viewport-fill:end -->
   <!-- stable-google-viewport:end -->
   <style id="google-scroll-critical">
 /* Lock the root only after the mobile browser scrollport is installed. */
