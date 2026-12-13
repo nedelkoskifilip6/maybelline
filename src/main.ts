@@ -211,25 +211,25 @@ const syncHeroChrome=(trigger:ScrollTrigger)=>{
     setThemeColor(originalThemeColor);
   }
 };
-const heroChromeTrigger=ScrollTrigger.create({
+const heroChromeTrigger=stableGoogleViewport ? ScrollTrigger.create({
   trigger:'.cinema',start:'top top',end:'bottom top',
   onUpdate:trigger=>{
     const active=mobileHeroQuery.matches && trigger.scroll()<trigger.end;
     if(pageRoot.classList.contains('hero-chrome')!==active)syncHeroChrome(trigger);
   },
   onRefresh:syncHeroChrome,
-});
-const refreshHeroChrome=()=>syncHeroChrome(heroChromeTrigger);
+}) : null;
+const refreshHeroChrome=()=>{if(heroChromeTrigger)syncHeroChrome(heroChromeTrigger);};
 // The header already decides when its dark background appears; mirror that
 // state for the browser inset without adding work to the particle animation.
-const headerChromeObserver=new MutationObserver(refreshHeroChrome);
-headerChromeObserver.observe(header,{attributes:true,attributeFilter:['class']});
+const headerChromeObserver=stableGoogleViewport ? new MutationObserver(refreshHeroChrome) : null;
+headerChromeObserver?.observe(header,{attributes:true,attributeFilter:['class']});
 timeline.eventCallback('onUpdate',()=>{
   updateHeroEdgeColor();
   positionEmitter(Number(gsap.getProperty('.hero-image','scale'))||1);
   syncParticles(timeline.progress());
 });
-mobileHeroQuery.addEventListener('change',refreshHeroChrome);
+if(stableGoogleViewport)mobileHeroQuery.addEventListener('change',refreshHeroChrome);
 mobileHeroQuery.addEventListener('change',updateHeroEdgeColor);
 mobileHeroQuery.addEventListener('change',fitHeroTaglines);
 mobileHeroQuery.addEventListener('change',fitHeroEyebrow);
@@ -441,8 +441,8 @@ window.addEventListener('load',()=>{
 window.addEventListener('pagehide',event=>{
   if(event.persisted)return;
   mobileHeroQuery.removeEventListener('change',refreshHeroChrome);
-  headerChromeObserver.disconnect();
-  heroChromeTrigger.kill();
+  headerChromeObserver?.disconnect();
+  heroChromeTrigger?.kill();
   pageRoot.classList.remove('hero-chrome','menu-chrome');
   pageRoot.style.removeProperty('--cinema-chrome-color');
   setThemeColor(originalThemeColor);

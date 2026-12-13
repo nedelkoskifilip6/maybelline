@@ -92,7 +92,8 @@ html.stable-google-viewport.google-contained-scroll body.dialog-open > #google-s
   </style>
   <script>
     document.documentElement.classList.add('hero-pending');
-    if (window.matchMedia('(max-width:760px)').matches &&
+    if (document.documentElement.classList.contains('stable-google-viewport') &&
+        window.matchMedia('(max-width:760px)').matches &&
         (!location.hash || ['#discover', '#experience', '#constellations'].includes(location.hash))) {
       document.documentElement.classList.add('hero-chrome');
     }
