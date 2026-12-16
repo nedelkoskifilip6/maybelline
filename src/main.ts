@@ -7,9 +7,6 @@ import type { Category, Product } from './content';
 
 gsap.registerPlugin(ScrollTrigger);
 const stableGoogleViewport = document.documentElement.classList.contains('stable-google-viewport');
-const desktopScale = () => document.documentElement.classList.contains('desktop-proportional')
-  ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--desktop-scale')) || 1
-  : 1;
 const googleScrollSurface = stableGoogleViewport && document.documentElement.classList.contains('google-contained-scroll') ? document.getElementById('google-scroll-surface') : null;
 if (googleScrollSurface) ScrollTrigger.defaults({ scroller: googleScrollSurface, pinType: 'fixed' });
 const viewportResizeEvent = stableGoogleViewport ? 'stableviewportchange' : 'resize';
@@ -27,7 +24,7 @@ const header=select('.site-header');
 const updateHeader=(trigger:ScrollTrigger)=>header.classList.toggle('is-scrolled',trigger.scroll()>=trigger.start);
 const headerTrigger=ScrollTrigger.create({
   trigger:'.manifesto',
-  start:()=>`top ${window.innerWidth<=760?88:112*desktopScale()}px`,
+  start:()=>`top ${window.innerWidth<=760?88:112}px`,
   end:'max',
   onUpdate:updateHeader,
   onRefresh:updateHeader,
@@ -131,11 +128,10 @@ const fitUniverseHeading=()=>{
   if(window.matchMedia('(max-width:760px)').matches)return;
   const gap=universeControls.getBoundingClientRect().top-universeAction.getBoundingClientRect().bottom;
   const titleHeight=universeTitle.getBoundingClientRect().height;
-  const scale=desktopScale();
-  if(gap<24*scale&&titleHeight>0){
+  if(gap<24&&titleHeight>0){
     const fontSize=parseFloat(getComputedStyle(universeTitle).fontSize);
-    const fittedSize=fontSize*(titleHeight-(24*scale-gap+2*scale))/titleHeight;
-    universeTitle.style.fontSize=`${Math.max(48*scale,fittedSize)}px`;
+    const fittedSize=fontSize*(titleHeight-(24-gap+2))/titleHeight;
+    universeTitle.style.fontSize=`${Math.max(48,fittedSize)}px`;
   }
 };
 fitUniverseHeading();
