@@ -163,49 +163,6 @@ html.stable-google-viewport.google-contained-scroll body.dialog-open > #google-s
   <link rel="stylesheet" href="/fonts/fonts.css" />
   <link rel="stylesheet" href="/src/styles.css" />
   <script type="module" src="/src/main.ts"></script>
-
-<style id="desktop-hero-framing">
-@media (min-width: 761px) {
-  /* Match the MacBook's 1408 × 829 opening crop within each desktop window. */
-  html:not(.stable-google-viewport) .cinema-stage > .hero-plate {
-    container-type: size;
-    --hero-frame-width: min(100cqw, calc(100cqh * 1408 / 829));
-    --hero-frame-height: min(100cqh, calc(100cqw * 829 / 1408));
-    --hero-feather-x: min(64px, calc((100cqw - var(--hero-frame-width)) / 2));
-    --hero-feather-y: min(64px, calc((100cqh - var(--hero-frame-height)) / 2));
-  }
-
-  html:not(.stable-google-viewport) .cinema-stage > .hero-plate > .hero-image {
-    position: absolute;
-    inset: 0;
-    width: var(--hero-frame-width);
-    height: var(--hero-frame-height);
-    margin: auto;
-    mask-image:
-      linear-gradient(90deg, transparent, #000 var(--hero-feather-x), #000 calc(100% - var(--hero-feather-x)), transparent),
-      linear-gradient(180deg, transparent, #000 var(--hero-feather-y), #000 calc(100% - var(--hero-feather-y)), transparent);
-    mask-composite: intersect;
-  }
-
-  html:not(.stable-google-viewport) .cinema-stage > .hero-plate::before {
-    content: '';
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -5;
-    pointer-events: none;
-    background: url("./media/hero-beauty.jpg") 65% center / 100% 100% no-repeat;
-    filter: blur(24px) brightness(.92);
-    opacity: var(--hero-fade-opacity, 1);
-    mask:
-      linear-gradient(#000 0 0),
-      linear-gradient(#000 0 0) center /
-        calc(var(--hero-frame-width) - 2 * var(--hero-feather-x))
-        calc(var(--hero-frame-height) - 2 * var(--hero-feather-y)) no-repeat;
-    mask-composite: exclude;
-  }
-}
-</style>
 </head>
 <body>
   <div id="safari-status-tint" aria-hidden="true"></div>
