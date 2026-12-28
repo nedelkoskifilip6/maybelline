@@ -144,8 +144,11 @@ const fitUniverseHeading=()=>{
   const centerGap=stageBounds.top+(stageBounds.height-copyBounds.height)/2-copyBounds.top;
   const controlGap=universeControls.getBoundingClientRect().top-universeAction.getBoundingClientRect().bottom;
   const shift=Math.max(0,Math.min(48,centerGap,controlGap-24));
+  const desktopOffset=window.matchMedia('(min-width:761px)').matches
+    ? Math.max(0,Math.min(24,controlGap-shift-24))
+    : 0;
   const initialTop=parseFloat(getComputedStyle(universeCopy).top);
-  universeCopy.style.top=`${initialTop+shift}px`;
+  universeCopy.style.top=`${initialTop+shift+desktopOffset}px`;
 };
 fitUniverseHeading();
 void document.fonts.ready.then(fitUniverseHeading);
