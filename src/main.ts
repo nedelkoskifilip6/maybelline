@@ -124,6 +124,7 @@ const universeCopy=select('.universe-copy');
 const universeTitle=select('.universe-copy h2');
 const universeAction=select('.universe-copy .pill');
 const universeControls=select('.universe-controls');
+const desktopHeadingScale=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--desktop-heading-scale'))||1;
 const fitUniverseHeading=()=>{
   universeCopy.style.removeProperty('top');
   universeTitle.style.removeProperty('font-size');
@@ -135,6 +136,7 @@ const fitUniverseHeading=()=>{
       const fittedSize=fontSize*(titleHeight-(24-gap+2))/titleHeight;
       universeTitle.style.fontSize=`${Math.max(48,fittedSize)}px`;
     }
+    universeTitle.style.fontSize=`${parseFloat(getComputedStyle(universeTitle).fontSize)*desktopHeadingScale()}px`;
   }
 
   const stageBounds=select('.cinema-stage').getBoundingClientRect();
@@ -319,6 +321,7 @@ const swatches=select('#shade-swatches');
 // Fit the wider heading face within the existing text areas.
 const fittedTitles = [select('.shade-large-name'), select('.finale-copy h2')];
 const fitDisplayTitles = () => {
+  const headingScale = desktopHeadingScale();
   fittedTitles.forEach(title => {
     title.style.removeProperty('font-size');
 
@@ -329,6 +332,9 @@ const fitDisplayTitles = () => {
     if (textWidth > availableWidth && availableWidth > 0) {
       const fontSize = parseFloat(getComputedStyle(title).fontSize);
       title.style.fontSize = `${fontSize * availableWidth / textWidth}px`;
+    }
+    if (headingScale !== 1) {
+      title.style.fontSize = `${parseFloat(getComputedStyle(title).fontSize) * headingScale}px`;
     }
   });
 };
