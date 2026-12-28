@@ -27,7 +27,7 @@
 /* Align the campaign lines through type size, with natural word spacing. */
 .hero-action p{white-space:nowrap;}
 .hero-action .round-link{flex-shrink:0;}
-.transition-caption{display:grid;gap:.12em;width:max-content;max-width:84%;font-size:calc(clamp(2rem,4.2vw,4.5rem) * var(--desktop-heading-scale,1));font-weight:400;line-height:1.05;letter-spacing:normal;}
+.transition-caption{display:grid;gap:.12em;width:max-content;max-width:84%;font-size:calc(clamp(2rem,4.2vw,4.5rem) * var(--desktop-heading-scale,1) * .9);font-weight:400;line-height:1.05;letter-spacing:normal;}
 .caption-line{display:block;width:max-content;white-space:nowrap;text-align:left;word-spacing:normal;}
 .caption-line + .caption-line{font-size:calc(1em * var(--caption-secondary-scale,.73));}
 @media(max-width:760px){
