@@ -217,13 +217,8 @@ footer .wordmark{width:170px;}
 }
 
 .manifesto-mobile-break {
-  display:none;
+  display:initial;
 }
-@media (max-width:760px) {
-  .manifesto-mobile-break {
-    display:initial;
-  }
-  .manifesto-desktop-break {
-    display:none;
-  }
+.manifesto-desktop-break {
+  display:none;
 }
