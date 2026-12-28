@@ -337,7 +337,8 @@ const fitDisplayTitles = () => {
       title.style.fontSize = `${fontSize * availableWidth / textWidth}px`;
     }
     if (headingScale !== 1) {
-      title.style.fontSize = `${parseFloat(getComputedStyle(title).fontSize) * headingScale}px`;
+      const titleScale = title.matches('.finale-copy h2') ? .9 : 1;
+      title.style.fontSize = `${parseFloat(getComputedStyle(title).fontSize) * headingScale * titleScale}px`;
     }
   });
 };
