@@ -210,7 +210,8 @@ footer .wordmark{width:170px;}
   .gallery-portrait > span small {
     white-space:normal;
   }
-  .blush-story h2 {
+  .blush-story h2,
+  .eye-copy h2 {
     position:relative;
     left:-2vw;
   }
