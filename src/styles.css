@@ -215,3 +215,15 @@ footer .wordmark{width:170px;}
     left:-2vw;
   }
 }
+
+.manifesto-mobile-break {
+  display:none;
+}
+@media (max-width:760px) {
+  .manifesto-mobile-break {
+    display:initial;
+  }
+  .manifesto-desktop-break {
+    display:none;
+  }
+}
