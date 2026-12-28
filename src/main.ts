@@ -119,20 +119,31 @@ const fitHeroTaglines=()=>{
   }
 };
 
-// Enlarge the desktop title while keeping its action clear of the constellation panel.
+// Keep the title and action clear of the constellation panel.
+const universeCopy=select('.universe-copy');
 const universeTitle=select('.universe-copy h2');
 const universeAction=select('.universe-copy .pill');
 const universeControls=select('.universe-controls');
 const fitUniverseHeading=()=>{
+  universeCopy.style.removeProperty('top');
   universeTitle.style.removeProperty('font-size');
-  if(window.matchMedia('(max-width:760px)').matches)return;
-  const gap=universeControls.getBoundingClientRect().top-universeAction.getBoundingClientRect().bottom;
-  const titleHeight=universeTitle.getBoundingClientRect().height;
-  if(gap<24&&titleHeight>0){
-    const fontSize=parseFloat(getComputedStyle(universeTitle).fontSize);
-    const fittedSize=fontSize*(titleHeight-(24-gap+2))/titleHeight;
-    universeTitle.style.fontSize=`${Math.max(48,fittedSize)}px`;
+  if(!window.matchMedia('(max-width:760px)').matches){
+    const gap=universeControls.getBoundingClientRect().top-universeAction.getBoundingClientRect().bottom;
+    const titleHeight=universeTitle.getBoundingClientRect().height;
+    if(gap<24&&titleHeight>0){
+      const fontSize=parseFloat(getComputedStyle(universeTitle).fontSize);
+      const fittedSize=fontSize*(titleHeight-(24-gap+2))/titleHeight;
+      universeTitle.style.fontSize=`${Math.max(48,fittedSize)}px`;
+    }
   }
+
+  const stageBounds=select('.cinema-stage').getBoundingClientRect();
+  const copyBounds=universeCopy.getBoundingClientRect();
+  const centerGap=stageBounds.top+(stageBounds.height-copyBounds.height)/2-copyBounds.top;
+  const controlGap=universeControls.getBoundingClientRect().top-universeAction.getBoundingClientRect().bottom;
+  const shift=Math.max(0,Math.min(48,centerGap,controlGap-24));
+  const initialTop=parseFloat(getComputedStyle(universeCopy).top);
+  universeCopy.style.top=`${initialTop+shift}px`;
 };
 fitUniverseHeading();
 void document.fonts.ready.then(fitUniverseHeading);
