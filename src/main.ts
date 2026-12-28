@@ -304,6 +304,27 @@ select('.credits-trigger').addEventListener('click',()=>showInfo(`<p class="eyeb
 
 const shadeStage=select('#shade-stage');
 const swatches=select('#shade-swatches');
+
+// Fit the wider heading face within the existing text areas.
+const fittedTitles = [select('.shade-large-name'), select('.finale-copy h2')];
+const fitDisplayTitles = () => {
+  fittedTitles.forEach(title => {
+    title.style.removeProperty('font-size');
+
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    const textWidth = range.getBoundingClientRect().width;
+    const availableWidth = title.parentElement!.clientWidth - 1;
+    if (textWidth > availableWidth && availableWidth > 0) {
+      const fontSize = parseFloat(getComputedStyle(title).fontSize);
+      title.style.fontSize = `${fontSize * availableWidth / textWidth}px`;
+    }
+  });
+};
+fitDisplayTitles();
+void document.fonts.ready.then(fitDisplayTitles);
+window.addEventListener(viewportResizeEvent, fitDisplayTitles, { passive: true });
+
 shades.forEach((shade,index)=>{
   const button=document.createElement('button');button.type='button';button.className='shade-swatch';
   button.style.setProperty('--swatch',shade.color);button.title=shade.name;
@@ -314,6 +335,7 @@ shades.forEach((shade,index)=>{
     select('#shade-name').textContent=shade.name;
     select('#shade-number').textContent='Cheek Heat shade';
     select('.shade-large-name').textContent=shade.name.toUpperCase();
+    fitDisplayTitles();
     if(!reduced) gsap.fromTo('.shade-pigment',{rotation:-26,scale:.94},{rotation:-20,scale:1,duration:.7,ease:'power2.out',overwrite:true});
   });swatches.append(button);
 });
@@ -447,4 +469,4 @@ window.addEventListener('pagehide',event=>{
   pageRoot.style.removeProperty('--cinema-chrome-color');
   setThemeColor(originalThemeColor);
 });
-window.addEventListener('pagehide',event=>{if(event.persisted)return;window.removeEventListener('stableviewportchange',refreshStableViewport);universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener(viewportResizeEvent,alignEmitter);window.removeEventListener(viewportResizeEvent,drawFinale);window.removeEventListener(viewportResizeEvent,fitUniverseHeading);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);mobileHeroQuery.removeEventListener('change',fitHeroEyebrow);});
+window.addEventListener('pagehide',event=>{if(event.persisted)return;window.removeEventListener('stableviewportchange',refreshStableViewport);universe.destroy();mm.revert();timeline.scrollTrigger?.kill();timeline.kill();finaleTrigger.kill();headerTrigger.kill();ScrollTrigger.getAll().forEach(t=>t.kill());cancelAnimationFrame(finaleFrame);clearTimeout(focusTimer);window.removeEventListener(viewportResizeEvent,alignEmitter);window.removeEventListener(viewportResizeEvent,drawFinale);window.removeEventListener(viewportResizeEvent,fitUniverseHeading);window.removeEventListener(viewportResizeEvent,fitDisplayTitles);mobileHeroQuery.removeEventListener('change',updateHeroEdgeColor);mobileHeroQuery.removeEventListener('change',fitHeroTaglines);mobileHeroQuery.removeEventListener('change',fitHeroEyebrow);});
