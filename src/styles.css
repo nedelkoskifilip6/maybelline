@@ -187,3 +187,31 @@ footer .wordmark{width:170px;}
     max-width:none;white-space:nowrap;font-size:clamp(.6875rem,3.5vw,.75rem);
   }
 }
+
+
+/* Keep the mobile campaign headings on their intended lines. */
+@media (max-width:760px) {
+  .universe-copy h2 {
+    font-size:16.5vw;
+    white-space:nowrap;
+  }
+  .manifesto h2 {
+    font-size:9vw;
+    white-space:nowrap;
+  }
+  .gallery-title h2 {
+    font-size:10.5vw;
+    white-space:nowrap;
+  }
+  .gallery-portrait > span {
+    font-size:min(1.3rem,4.2vw);
+    white-space:nowrap;
+  }
+  .gallery-portrait > span small {
+    white-space:normal;
+  }
+  .blush-story h2 {
+    position:relative;
+    left:-2vw;
+  }
+}
