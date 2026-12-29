@@ -229,3 +229,8 @@ footer .wordmark{width:170px;}
 @media(min-width:761px){
   :root{--desktop-heading-scale:.92;}
 }
+
+/* Lower the desktop finale copy as one group. */
+@media(min-width:761px){
+  .finale-copy{top:calc(26% + 32px);}
+}
