@@ -136,7 +136,7 @@ const fitUniverseHeading=()=>{
       const fittedSize=fontSize*(titleHeight-(24-gap+2))/titleHeight;
       universeTitle.style.fontSize=`${Math.max(48,fittedSize)}px`;
     }
-    universeTitle.style.fontSize=`${parseFloat(getComputedStyle(universeTitle).fontSize)*desktopHeadingScale()*.9}px`;
+    universeTitle.style.fontSize=`${parseFloat(getComputedStyle(universeTitle).fontSize)*desktopHeadingScale()*.81}px`;
   }
 
   const stageBounds=select('.cinema-stage').getBoundingClientRect();
